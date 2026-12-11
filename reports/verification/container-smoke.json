@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:8000",
+  "customer_login": "passed",
+  "membership_and_prefix_search": "passed",
+  "upload_confirm_rollback": "passed",
+  "customer_after_rollback": "passed",
+  "restart_session_persistence": "passed",
+  "screenshots": [
+    "docker-customer-gold.png",
+    "docker-upload-preview.png",
+    "docker-rollback.png"
+  ]
+}

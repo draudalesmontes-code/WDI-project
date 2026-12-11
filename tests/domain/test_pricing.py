@@ -2,12 +2,12 @@
 
 import pytest
 
-from app.domain.pricing import (
-    PriceLevel,
+from app.catalogue.domain.pricing import (
     format_ex_vat,
     net_price_cents,
     stock_status,
 )
+from app.shared.domain.value_objects.price_level import PriceLevel
 
 
 @pytest.mark.parametrize(

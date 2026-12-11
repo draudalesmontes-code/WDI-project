@@ -1,0 +1,11 @@
+{
+  "host_suite": {"passed": 117, "failed": 0, "skipped": 0, "seconds": 80.44, "browser_cases": 21, "browser_engines": ["chromium", "firefox", "webkit"]},
+  "docker_arm64": {"passed": 96, "failed": 0, "skipped": 0, "seconds": 42.27, "python": "3.12", "execution": "Linux ARM64 container on Docker Desktop"},
+  "docker_amd64": {"passed": 96, "failed": 0, "skipped": 0, "seconds": 91.91, "python": "3.12", "execution": "Linux x86-64 container under emulation on an ARM64 host"},
+  "docker_test_scope": "Domain, integration and Flask web tests on both architectures. Chromium, Firefox and WebKit run in the host suite; a separate Chromium journey tests the actual ARM64 Docker service.",
+  "smoke_evidence": "container-smoke.json",
+  "compose_url": "http://localhost:8000",
+  "readme_evidence": "readme-flow.json",
+  "native_windows_tested": false,
+  "notes": "Final code including separate role-specific login pages was built and tested on both CPU architectures. Windows/macOS require Docker with Linux containers. Native operating-system installs were not all tested. The ARM64 Compose app remains healthy on loopback port 8000."
+}

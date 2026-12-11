@@ -1,0 +1,108 @@
+{
+  "scope": "UC004 local seeded demo, customer authentication, staff import and customer search",
+  "checkpoint": {
+    "branch": "main",
+    "head": "63a16a7d3e709962674528ad33e604464af1abbe",
+    "working_tree": "dirty, backend untracked"
+  },
+  "bandit": {
+    "command": ".venv/bin/bandit -r backend -f json -o reports/verification/bandit.json",
+    "version": "1.9.4",
+    "exit_code": 1,
+    "errors": 0,
+    "lines_analyzed": 1378,
+    "raw_findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "triage": "B105 at backend/app/identity/application/authentication.py:23 (low severity, medium confidence) identifies a public algorithm identifier. False positive. No correction required."
+  },
+  "boundary_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/web/test_uc002_authentication.py tests/web/test_uc004_auth_and_catalogue.py tests/web/test_uc001_staff_import.py tests/web/test_uc003_catalogue.py",
+    "exit_code": 0,
+    "passed": 20,
+    "seconds": 6.21,
+    "coverage": "Generic login errors, rotation, expiry, logout and replay, cookie attributes, CSRF, anonymous and wrong-role denial, customer entitlement overrides and generic catalogue errors."
+  },
+  "manual_findings": [
+    {
+      "id": "UC004-CSV-01",
+      "priority": "medium",
+      "use_case": "Staff CSV preview",
+      "original_finding": {
+        "references": [
+          "backend/app/catalogue/domain/csv_import.py:77",
+          "backend/app/catalogue/domain/csv_import.py:90",
+          "backend/app/catalogue/infrastructure/catalogue_repository.py:36",
+          "backend/app/staff_catalogue/routes.py:45"
+        ],
+        "verification": "Source review. Exceptional request paths were not exercised.",
+        "evidence": "Validation accepts nonnegative Python integers beyond SQLite INTEGER capacity and converts a Decimal to integer cents without bounding magnitude. Persistence binds both values as SQLite integers. The route handles ValueError, TypeError and sqlite3.Error, but integer binding overflow raises OverflowError.",
+        "impact": "One out-of-range value can abort the entire staff preview, including otherwise valid rows. Large numeric conversions can also consume worker CPU before persistence.",
+        "correction": "Check representability before scaling or integer conversion. Return a row-level validation reason and retain other valid rows. Cover the largest representable value and its successor."
+      },
+      "status": "closed",
+      "resolution": "CsvSchema.max_integer bounds prices and stock before persistence. Invalid rows are rejected individually, preserving valid rows.",
+      "verification": "Four parser regressions included in final JUnit run. Focused CSV suite passed 23 tests in 3.05s."
+    },
+    {
+      "id": "UC004-CSV-02",
+      "priority": "low",
+      "use_case": "Staff CSV preview",
+      "original_finding": {
+        "references": [
+          "backend/app/catalogue/domain/csv_import.py:102",
+          "backend/app/staff_catalogue/routes.py:45"
+        ],
+        "verification": "Source review. Exceptional request path was not exercised.",
+        "evidence": "The CSV reader can raise csv.Error while reading a header or field. The upload route does not translate this exception into a validation response. The file size limit exceeds the standard parser field limit.",
+        "impact": "A staff upload within the file size limit can receive a generic server error.",
+        "correction": "Translate csv.Error at the parser boundary and return a clear file-level validation response."
+      },
+      "status": "closed",
+      "resolution": "Strict CSV parsing translates csv.Error into a safe file-level ValueError. Headers are trimmed and validated, including duplicate detection.",
+      "verification": "Four parser regressions included in final JUnit run. Focused CSV suite passed 23 tests in 3.05s."
+    },
+    {
+      "id": "UC004-AUTH-01",
+      "priority": "low",
+      "use_case": "Customer login",
+      "original_finding": {
+        "references": [
+          "backend/app/identity/application/authentication.py:87"
+        ],
+        "verification": "Confirmed control-flow difference by inspection. Remote distinguishability unmeasured.",
+        "evidence": "An unknown email returns immediately after lookup. A known email with an incorrect password incurs the configured password hash verification. The HTTP error message is generic in both cases.",
+        "impact": "Timing may disclose which customer accounts exist. The demo already publishes its seeded identities.",
+        "correction": "Before hosting real accounts, use comparable password-verification work for missing users."
+      },
+      "status": "closed",
+      "resolution": "Unknown-user login now selects _DUMMY_HASH and performs equivalent password verification. Remote timing equivalence remains unmeasured.",
+      "verification": "Mitigation confirmed in backend/app/identity/application/authentication.py at lines 91–92."
+    }
+  ],
+  "demo_limitations": [
+    {
+      "reference": "backend/app/db.py:22",
+      "description": "Initialization always creates the documented seeded accounts with fixed fixture credentials. This is intentional for the isolated demo. Provisioning these customers alongside real catalogue data would expose entitled pricing to anyone with the fixture credentials.",
+      "action": "Require explicit demo seeding before use with non-demo data."
+    },
+    {
+      "reference": "backend/app/__init__.py:31",
+      "description": "The staff identity shortcut requires explicit DEV_STAFF_CONTEXT and testing or debug mode. Customer login rejects staff identities. The benchmark explicitly enabled the shortcut only on its temporary local app.",
+      "action": "Keep the staff shortcut in isolated fixtures. Production staff authentication and authorization remain future work."
+    }
+  ],
+  "additional_review": "Search binds SQL parameters and escapes LIKE wildcards. Preview retrieval and confirmation filter by creating staff user. The staff preview uses Jinja escaped text interpolation. Formula-like text is displayed as HTML text and this flow has no spreadsheet export.",
+  "dependency_audit": "pip-audit found zero known vulnerabilities across 44 audited dependencies. The local project was unavailable on PyPI and skipped.",
+  "regression_comparison": "No previous comparable timing or Bandit baseline available.",
+  "final_verification": {
+    "artifact": "pytest-results.xml",
+    "tests_passed": 85,
+    "skipped": 0,
+    "cli_seconds": 19.42,
+    "junit_seconds": 19.41,
+    "checkpoint": "Post-seed and migration cleanup"
+  }
+}

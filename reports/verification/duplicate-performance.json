@@ -1,0 +1,422 @@
+{
+  "utc": "2026-12-11T18:37:08.675749+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpus": 8,
+  "python": "3.15.3",
+  "sqlite": "3.55.0",
+  "method": "Single process, sequential samples. Fresh temporary SQLite file with three seeded parts per sample. Final 10% of rows repeat keys with empty prices. Persistence includes commit and excludes parsing and resolution. Database initialization, workload generation and assertions excluded from stage timings.",
+  "datasets": [
+    {
+      "rows": 1000,
+      "keys": 1,
+      "csv_bytes": 56161,
+      "sha256": "e841a34a6c807fae1c2d0221eb1c5f6365db701f5e66ccabb230017c150c5de7",
+      "accepted": 900,
+      "rejected": 100,
+      "timings_ms": {
+        "parse": {
+          "median": 2.784666998195462,
+          "max": 2.991665998706594,
+          "samples": [
+            2.991665998706594,
+            2.784666998195462,
+            2.7162089972989634
+          ]
+        },
+        "resolution": {
+          "median": 1.0689999980968423,
+          "max": 1.2400000050547533,
+          "samples": [
+            1.2400000050547533,
+            1.0689999980968423,
+            0.9991670012823306
+          ]
+        },
+        "persisted_preview": {
+          "median": 11.86204200348584,
+          "max": 12.443874999007676,
+          "samples": [
+            12.443874999007676,
+            11.86204200348584,
+            11.56779200391611
+          ]
+        },
+        "confirm": {
+          "median": 4.293709003832191,
+          "max": 4.5129159989301115,
+          "samples": [
+            4.5129159989301115,
+            4.293709003832191,
+            2.9595419982797466
+          ]
+        },
+        "rollback": {
+          "median": 0.7715000028838404,
+          "max": 0.819332999526523,
+          "samples": [
+            0.7715000028838404,
+            0.819332999526523,
+            0.7167910007410683
+          ]
+        }
+      }
+    },
+    {
+      "rows": 1000,
+      "keys": 100,
+      "csv_bytes": 55171,
+      "sha256": "61f2dd79faee1cf1db606f6d6267224ce7ce34cf7429d571343a19c17317a0aa",
+      "accepted": 900,
+      "rejected": 100,
+      "timings_ms": {
+        "parse": {
+          "median": 2.796749999106396,
+          "max": 2.8080840056645684,
+          "samples": [
+            2.796749999106396,
+            2.7076249971287325,
+            2.8080840056645684
+          ]
+        },
+        "resolution": {
+          "median": 0.915083997824695,
+          "max": 0.9805000008782372,
+          "samples": [
+            0.915083997824695,
+            0.9112499974435195,
+            0.9805000008782372
+          ]
+        },
+        "persisted_preview": {
+          "median": 9.920958000293467,
+          "max": 10.36937499884516,
+          "samples": [
+            9.920958000293467,
+            9.786874994460959,
+            10.36937499884516
+          ]
+        },
+        "confirm": {
+          "median": 3.351040999405086,
+          "max": 3.79520800197497,
+          "samples": [
+            3.2851249998202547,
+            3.351040999405086,
+            3.79520800197497
+          ]
+        },
+        "rollback": {
+          "median": 0.5254170027910732,
+          "max": 0.6725420025759377,
+          "samples": [
+            0.37170800351304933,
+            0.6725420025759377,
+            0.5254170027910732
+          ]
+        }
+      }
+    },
+    {
+      "rows": 5000,
+      "keys": 1,
+      "csv_bytes": 285077,
+      "sha256": "bda8a0d4e412852448e9955322085fa457714480ead9223951568e54ee55eda8",
+      "accepted": 4500,
+      "rejected": 500,
+      "timings_ms": {
+        "parse": {
+          "median": 14.015291999385227,
+          "max": 14.193082999554463,
+          "samples": [
+            14.015291999385227,
+            14.193082999554463,
+            13.446832999761682
+          ]
+        },
+        "resolution": {
+          "median": 4.913124997983687,
+          "max": 5.6142500034184195,
+          "samples": [
+            5.6142500034184195,
+            4.913124997983687,
+            4.754374996991828
+          ]
+        },
+        "persisted_preview": {
+          "median": 256.73816700145835,
+          "max": 262.98674999998184,
+          "samples": [
+            256.73816700145835,
+            253.69987500016578,
+            262.98674999998184
+          ]
+        },
+        "confirm": {
+          "median": 14.210916000592988,
+          "max": 15.2286250013276,
+          "samples": [
+            14.1566669990425,
+            14.210916000592988,
+            15.2286250013276
+          ]
+        },
+        "rollback": {
+          "median": 0.5125839961692691,
+          "max": 0.6415000025299378,
+          "samples": [
+            0.6415000025299378,
+            0.5125839961692691,
+            0.46387500333366916
+          ]
+        }
+      }
+    },
+    {
+      "rows": 5000,
+      "keys": 100,
+      "csv_bytes": 280127,
+      "sha256": "eca8ca8605b53ac043976227e3367cfb4f2ce1afde8cb6304b4dc1e10d72effc",
+      "accepted": 4500,
+      "rejected": 500,
+      "timings_ms": {
+        "parse": {
+          "median": 13.763499999186024,
+          "max": 13.875124997866806,
+          "samples": [
+            13.763499999186024,
+            13.875124997866806,
+            13.6712500025169
+          ]
+        },
+        "resolution": {
+          "median": 4.980000005161855,
+          "max": 5.168124996998813,
+          "samples": [
+            4.980000005161855,
+            5.168124996998813,
+            4.907583999738563
+          ]
+        },
+        "persisted_preview": {
+          "median": 247.49100000190083,
+          "max": 248.3501669994439,
+          "samples": [
+            247.49100000190083,
+            248.3501669994439,
+            244.1969159990549
+          ]
+        },
+        "confirm": {
+          "median": 13.254416000563651,
+          "max": 13.321749996975996,
+          "samples": [
+            13.321749996975996,
+            13.254416000563651,
+            13.00112499302486
+          ]
+        },
+        "rollback": {
+          "median": 0.4170419997535646,
+          "max": 0.46370900236070156,
+          "samples": [
+            0.46370900236070156,
+            0.4170419997535646,
+            0.3799170008278452
+          ]
+        }
+      }
+    },
+    {
+      "rows": 10000,
+      "keys": 1,
+      "csv_bytes": 571422,
+      "sha256": "6aeff250253c9ba8581d490dbb1a423a0e21ee680f8830c1c080ff98b3467ea3",
+      "accepted": 9000,
+      "rejected": 1000,
+      "timings_ms": {
+        "parse": {
+          "median": 28.628917003516108,
+          "max": 33.32975000375882,
+          "samples": [
+            33.32975000375882,
+            28.628917003516108,
+            27.59462499670917
+          ]
+        },
+        "resolution": {
+          "median": 10.866666001675185,
+          "max": 12.089708994608372,
+          "samples": [
+            12.089708994608372,
+            10.866666001675185,
+            10.288000004948117
+          ]
+        },
+        "persisted_preview": {
+          "median": 1035.9783340027207,
+          "max": 1160.7807079999475,
+          "samples": [
+            1160.7807079999475,
+            1035.9783340027207,
+            1006.3506250007777
+          ]
+        },
+        "confirm": {
+          "median": 28.064167003321927,
+          "max": 62.88758300070185,
+          "samples": [
+            28.064167003321927,
+            26.115125001524575,
+            62.88758300070185
+          ]
+        },
+        "rollback": {
+          "median": 0.48879200039664283,
+          "max": 0.49083299381891266,
+          "samples": [
+            0.48879200039664283,
+            0.47774999984540045,
+            0.49083299381891266
+          ]
+        }
+      }
+    },
+    {
+      "rows": 10000,
+      "keys": 100,
+      "csv_bytes": 561522,
+      "sha256": "9a1c28e1ec4761d0a6d4b0d0bc28e1d7118c7c5280580efc1511425e9e082632",
+      "accepted": 9000,
+      "rejected": 1000,
+      "timings_ms": {
+        "parse": {
+          "median": 27.21120799833443,
+          "max": 27.672249998431653,
+          "samples": [
+            27.672249998431653,
+            27.21120799833443,
+            27.092790995084215
+          ]
+        },
+        "resolution": {
+          "median": 10.20845799939707,
+          "max": 10.285166004905477,
+          "samples": [
+            9.39841700164834,
+            10.20845799939707,
+            10.285166004905477
+          ]
+        },
+        "persisted_preview": {
+          "median": 991.8797080026707,
+          "max": 1036.0664580002776,
+          "samples": [
+            990.886125000543,
+            991.8797080026707,
+            1036.0664580002776
+          ]
+        },
+        "confirm": {
+          "median": 33.55004200420808,
+          "max": 36.782000002858695,
+          "samples": [
+            26.630209002178162,
+            36.782000002858695,
+            33.55004200420808
+          ]
+        },
+        "rollback": {
+          "median": 0.44691600487567484,
+          "max": 0.535791004949715,
+          "samples": [
+            0.4130000015720725,
+            0.535791004949715,
+            0.44691600487567484
+          ]
+        }
+      }
+    }
+  ],
+  "status": "complete",
+  "cpu_profile": {
+    "rows": 5000,
+    "keys": 100,
+    "operation": "persisted_preview",
+    "total_seconds": 0.25389441700000004,
+    "calls": 18508,
+    "top_by_self_time": [
+      {
+        "file": "catalogue_repository.py",
+        "line": 41,
+        "function": "<genexpr>",
+        "calls": 9000,
+        "self_seconds": 0.23990997900000002,
+        "cumulative_seconds": 0.23990997900000002
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'execute' of 'sqlite3.Connection' objects>",
+        "calls": 5001,
+        "self_seconds": 0.008003011,
+        "cumulative_seconds": 0.008003011
+      },
+      {
+        "file": "catalogue_repository.py",
+        "line": 26,
+        "function": "create_preview_batch",
+        "calls": 1,
+        "self_seconds": 0.0035462370000000003,
+        "cumulative_seconds": 0.253880459
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method '__exit__' of 'sqlite3.Connection' objects>",
+        "calls": 1,
+        "self_seconds": 0.001684708,
+        "cumulative_seconds": 0.001684708
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.next>",
+        "calls": 4500,
+        "self_seconds": 0.000730024,
+        "cumulative_seconds": 0.24015132100000003
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+        "calls": 1,
+        "self_seconds": 1.3958000000000001e-05,
+        "cumulative_seconds": 1.3958000000000001e-05
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'isoformat' of 'datetime.datetime' objects>",
+        "calls": 1,
+        "self_seconds": 2.7090000000000002e-06,
+        "cumulative_seconds": 2.7090000000000002e-06
+      },
+      {
+        "file": "<string>",
+        "line": 2,
+        "function": "__init__",
+        "calls": 1,
+        "self_seconds": 2.5e-06,
+        "cumulative_seconds": 2.5e-06
+      }
+    ]
+  },
+  "wall_seconds": 13.758618084000773,
+  "findings": [
+    "At 10000 rows and 1 keys, persisted_preview had the highest median.",
+    "At 10000 rows and 100 keys, persisted_preview had the highest median.",
+    "catalogue_repository.py:41 (<genexpr>) accounted for 94.5% of profiled preview persistence time."
+  ],
+  "recommendation": "Evaluate indexing warnings by row number once, preserving the first matching warning. Verify warning parity and repeat these workloads."
+}

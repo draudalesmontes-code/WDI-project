@@ -6,16 +6,13 @@ SQLite. Persistence implementations must preserve the same observable rules.
 
 import pytest
 
-from app.domain.snapshots import SnapshotCatalog
+from app.catalogue.domain.entities.catalogue_part import CataloguePart
+from app.catalogue.domain.entities.catalogue_snapshot import SnapshotCatalog
+from app.catalogue.domain.value_objects.part_number import PartNumber
 
 
 def _part(number, description, price, stock):
-    return {
-        "part_number": number,
-        "description": description,
-        "list_price_cents": price,
-        "stock_quantity": stock,
-    }
+    return CataloguePart(number, description, price, stock)
 
 
 @pytest.fixture
@@ -53,6 +50,7 @@ def test_confirm_creates_immutable_child_and_moves_active_pointer(catalogue):
     assert child.parent_id == parent.id
     assert catalogue.active_snapshot_id == child.id
     assert child.parts["BRK-1001"]["list_price_cents"] == 1200
+    assert isinstance(child.parts["BRK-1001"].part_number, PartNumber)
     assert child.parts["BRK-1002"] == parent.parts["BRK-1002"]
     assert catalogue.get_snapshot(parent.id).parts == parent.parts
 

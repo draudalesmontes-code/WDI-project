@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.domain.csv_import import parse_csv, resolve_duplicates
+from app.catalogue.domain.csv_import import parse_csv, resolve_duplicates
 
 
 HEADER = "part_number,description,list_price,stock"
@@ -62,6 +62,34 @@ def test_missing_required_headers_are_rejected_as_input_errors():
     """UC-CSV-D-01 / REQ-001 / BR-006."""
     with pytest.raises(ValueError, match="list_price"):
         parse_csv("part_number,description,stock\nBRK-1,Part,1\n")
+
+
+def test_oversized_numeric_values_reject_only_affected_rows():
+    preview = parse_csv(_csv(
+        "GOOD,Part,1.00,1",
+        "PRICE,Part,1e1000,1",
+        "STOCK,Part,1.00,9223372036854775808",
+    ))
+    assert [row.part_number for row in preview.accepted_rows] == ["GOOD"]
+    assert len(preview.rejected_rows) == 2
+    assert all("storage range" in row.reason for row in preview.rejected_rows)
+
+
+def test_parser_failure_is_a_safe_input_error():
+    import csv
+    huge_description = "a" * (csv.field_size_limit() + 1)
+    with pytest.raises(ValueError, match="oversized field"):
+        parse_csv(_csv(f"P,{huge_description},1.00,1"))
+
+
+def test_storage_boundary_and_trimmed_headers_are_supported():
+    preview = parse_csv(" part_number ,description,list_price,stock\nP,Part,92233720368547758.07,9223372036854775807\n")
+    assert preview.accepted_rows[0].list_price_cents == 9223372036854775807
+
+
+def test_duplicate_headers_are_rejected():
+    with pytest.raises(ValueError, match="duplicate headers"):
+        parse_csv("part_number,description,list_price,stock,stock\nP,Part,1.00,1,2\n")
 
 
 @pytest.mark.parametrize(

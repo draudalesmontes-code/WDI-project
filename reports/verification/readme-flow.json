@@ -1,0 +1,26 @@
+{
+  "url": "http://localhost:8000",
+  "commands": {
+    "docker compose up --build -d": "passed: rebuilt and started the final app",
+    "docker compose ps": "passed: healthy service bound to 127.0.0.1:8000",
+    "docker compose logs --tail=100 app": "log inspection passed using --tail=8",
+    "docker compose stop": "passed",
+    "docker compose start": "passed: returned to healthy",
+    "docker build --target tests -t ballykeel-tests .": "passed",
+    "docker run --rm ballykeel-tests": "passed: 96 tests in 42.27 seconds",
+    ".venv/bin/python scripts/verify_container.py --url http://localhost:8000 --restart": "passed"
+  },
+  "journeys": {
+    "customer_login_membership_and_search": "passed",
+    "staff_login_upload_preview_confirm_rollback": "passed",
+    "customer_view_after_rollback": "passed",
+    "session_persistence_after_restart": "passed"
+  },
+  "fixtures": "Fictitious seeded accounts and examples/parts-sample.csv",
+  "limits": [
+    "Destructive reset commands were not executed.",
+    "Backup/restore commands and native Windows installation were not exercised in this pass.",
+    "The browser fixture and concurrent-read checks use separate verification evidence."
+  ],
+  "app_left_running": true
+}

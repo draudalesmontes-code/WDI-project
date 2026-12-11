@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-12-11T19:11:46.199541+00:00",
+  "scope": "Host Python environment, backend Python source and existing Flask authentication tests",
+  "pip_audit": {
+    "version": "2.10.1",
+    "source": "PyPI",
+    "packages_audited": 44,
+    "known_vulnerabilities": 0,
+    "skipped": [
+      "ballykeel-motor-factors (editable application)"
+    ],
+    "exit_code": 0,
+    "artifact": "pip-audit.json"
+  },
+  "bandit": {
+    "version": "1.9.4",
+    "target": "backend",
+    "lines_scanned": 1427,
+    "errors": 0,
+    "low": 1,
+    "medium": 0,
+    "high": 0,
+    "confirmed_findings": 0,
+    "exit_code": 1,
+    "artifact": "bandit.json",
+    "triage": [
+      {
+        "id": "B105",
+        "severity": "LOW",
+        "confidence": "MEDIUM",
+        "file": "backend/app/identity/application/authentication.py",
+        "line": 21,
+        "disposition": "false positive",
+        "reason": "PASSWORD_SCHEME names the public PBKDF2-SHA256 hash format."
+      }
+    ]
+  },
+  "targeted_tests": {
+    "files": [
+      "tests/web/test_uc005_staff_authentication.py",
+      "tests/web/test_uc002_authentication.py"
+    ],
+    "passed": 14,
+    "failed": 0,
+    "seconds": 5.89,
+    "result": "Both portals enforce the required stored role before session creation. Wrong-role credentials return generic HTTP 401 and preserve any existing session."
+  },
+  "integration_evidence_reported_by_main": {
+    "host": {
+      "passed": 117,
+      "seconds": 80.44,
+      "browser_cases": 21,
+      "browser_engines": [
+        "Chromium",
+        "Firefox",
+        "WebKit"
+      ]
+    },
+    "docker_linux": {
+      "passed": 96,
+      "seconds": 42.27
+    },
+    "docker_browser_flow_with_restart": "passed"
+  },
+  "limitations": [
+    "Login rate limiting is absent.",
+    "The demonstration uses published seeded accounts and lacks production account provisioning.",
+    "This bounded review excludes a full penetration test and container image vulnerability scanning."
+  ]
+}

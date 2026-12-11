@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-11T19:11:50.631185+00:00",
+  "url": "http://localhost:8000",
+  "concurrent_clients": 8,
+  "requests_per_client": 100,
+  "expected_measured_requests": 800,
+  "successful_measured_requests": 800,
+  "failed_clients": 0,
+  "failures": [],
+  "seconds_including_setup": 1.751,
+  "median_ms": 10.453,
+  "p95_ms": 20.497,
+  "maximum_ms": 66.419,
+  "isolation_checks": "Own tier, unchanged account price, no other account/tier or internal catalogue fields",
+  "scope": "Local concurrent reads on the small seeded catalogue; login/setup excluded from latency samples",
+  "limitations": "Not a capacity, sustained-load, concurrent-write or production benchmark",
+  "passed": true
+}
