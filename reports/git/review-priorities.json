@@ -1,0 +1,1022 @@
+[
+  {
+    "path": ".dockerignore",
+    "priority": "Medium",
+    "responsibility": "Configuration"
+  },
+  {
+    "path": ".gitignore",
+    "priority": "Medium",
+    "responsibility": "Configuration"
+  },
+  {
+    "path": "ARCHITECTURE.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "BUSINESS_SPEC.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "DEVELOPMENT_LOG.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "Dockerfile",
+    "priority": "Medium",
+    "responsibility": "Configuration"
+  },
+  {
+    "path": "README.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "TESTING_NOTES.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "backend/app/__init__.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/application/__init__.py",
+    "priority": "High",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/catalogue/application/import_catalogue.py",
+    "priority": "High",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/catalogue/application/rollback_catalogue.py",
+    "priority": "High",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/catalogue/application/search_catalogue.py",
+    "priority": "High",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/catalogue/domain/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/csv_import.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/entities/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/entities/catalogue_part.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/entities/catalogue_snapshot.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/entities/upload_batch.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/pricing.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/value_objects/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/domain/value_objects/part_number.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/__init__.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/catalogue_repository.py",
+    "priority": "Critical",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/copy_snapshot_parts.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/create_snapshot.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/insert_accepted_row.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/insert_rejected_row.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/merge_part.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/rollback_parent.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/catalogue/infrastructure/queries/catalogue/select_accepted_rows.sql",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/customer_catalogue/__init__.py",
+    "priority": "Low",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/customer_catalogue/presentation/__init__.py",
+    "priority": "Low",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "backend/app/customer_catalogue/presentation/search_result.py",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "backend/app/customer_catalogue/routes.py",
+    "priority": "Critical",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "backend/app/database/__init__.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/database/migration_runner.py",
+    "priority": "Critical",
+    "responsibility": "Database migrations"
+  },
+  {
+    "path": "backend/app/database/migrations/001_initial.sql",
+    "priority": "Critical",
+    "responsibility": "Database migrations"
+  },
+  {
+    "path": "backend/app/db.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/fixtures/__init__.py",
+    "priority": "Low",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/fixtures/seed_accounts.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/identity/__init__.py",
+    "priority": "Low",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/identity/application/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/identity/application/authentication.py",
+    "priority": "Critical",
+    "responsibility": "Application"
+  },
+  {
+    "path": "backend/app/identity/domain/__init__.py",
+    "priority": "Low",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/identity/domain/entities/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/identity/domain/entities/customer.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/identity/domain/entities/user_identity.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/identity/infrastructure/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/identity/infrastructure/sessions.py",
+    "priority": "Critical",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/routes.py",
+    "priority": "Critical",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "backend/app/runtime.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/shared/__init__.py",
+    "priority": "Low",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/shared/domain/__init__.py",
+    "priority": "Low",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/__init__.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/csv_schema.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/money.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/price_level.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/role.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/shared/domain/value_objects/stock_status.py",
+    "priority": "Critical",
+    "responsibility": "Domain"
+  },
+  {
+    "path": "backend/app/staff_catalogue/__init__.py",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "backend/app/staff_catalogue/routes.py",
+    "priority": "Critical",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "compose.yaml",
+    "priority": "Medium",
+    "responsibility": "Configuration"
+  },
+  {
+    "path": "docs/architecture/system.svg",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "docs/customer-email.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "docs/delivery-note.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "examples/parts-sample.csv",
+    "priority": "High",
+    "responsibility": "Infrastructure"
+  },
+  {
+    "path": "frontend/static/css/app.css",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/static/css/catalogue.css",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/styles/app.css",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/auth/_login_form.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/auth/customer_login.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/auth/staff_login.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/base.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/catalogue/_result_card.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/catalogue/search.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/staff/layout.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/staff/upload.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "frontend/templates/staff/upload_preview.html",
+    "priority": "Medium",
+    "responsibility": "Presentation"
+  },
+  {
+    "path": "gunicorn.conf.py",
+    "priority": "Medium",
+    "responsibility": "Configuration"
+  },
+  {
+    "path": "package-lock.json",
+    "priority": "High",
+    "responsibility": "Dependencies"
+  },
+  {
+    "path": "package.json",
+    "priority": "High",
+    "responsibility": "Dependencies"
+  },
+  {
+    "path": "pyproject.toml",
+    "priority": "High",
+    "responsibility": "Dependencies"
+  },
+  {
+    "path": "reports/verification/UC-004-findings.md",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/bandit.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/concurrent-http.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/container-audit.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/container-requirements.txt",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/container-smoke.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/container-tests.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/duplicate-performance.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/final-security.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/final-security.md",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/index.html",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/performance.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/pip-audit.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/pytest-results.xml",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/readme-flow.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-bronze-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-bronze-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-bronze-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-bronze-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-gold-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-gold-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-gold-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-gold-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-silver-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-silver-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-silver-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-silver-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/customer-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/docker-customer-gold.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/docker-rollback.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/docker-upload-preview.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-bronze-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-bronze-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-bronze-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-bronze-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-gold-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-gold-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-gold-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-gold-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-silver-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-silver-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-silver-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-silver-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/customer-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-confirmed-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-confirmed-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-login-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-login-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-preview-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-preview-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-rollback-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-rollback-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-upload-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-upload-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/firefox/staff-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-confirmed-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-confirmed-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-login-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-login-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-preview-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-preview-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-rollback-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-rollback-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-upload-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-upload-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/staff-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-bronze-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-bronze-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-bronze-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-bronze-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-gold-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-gold-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-gold-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-gold-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-silver-empty.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-silver-login.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-silver-mobile-stock.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-silver-search.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/customer-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-confirmed-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-confirmed-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-login-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-login-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-preview-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-preview-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-rollback-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-rollback-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-upload-1280.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-upload-390.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/screenshots/webkit/staff-wrong-role.png",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "reports/verification/security-findings.json",
+    "priority": "Low",
+    "responsibility": "Generated reports"
+  },
+  {
+    "path": "scripts/verify_concurrent_http.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "scripts/verify_container.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "scripts/verify_duplicate_imports.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "scripts/verify_performance.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "specs/use-cases/INDEX.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-001-import-parts-csv.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-002-authenticate-trade-customer.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-003-search-entitled-part.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-004-verify-critical-behavior.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-005-authenticate-seeded-staff.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "specs/use-cases/UC-006-responsive-workspace-and-tier-display.md",
+    "priority": "Low",
+    "responsibility": "Documentation"
+  },
+  {
+    "path": "tests/browser/conftest.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/browser/test_uc001_staff_import_browser.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/browser/test_uc004_customer_catalogue.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/browser/test_uc005_separate_login_pages.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/domain/test_csv_import.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/domain/test_pricing.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/domain/test_snapshots.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_container_runtime.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_database_migrations.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_duplicate_heavy_import.py",
+    "priority": "High",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_uc001_catalogue_import.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_uc002_sessions.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_uc003_search.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/integration/test_uc004_route_contracts.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/web/test_uc001_staff_import.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/web/test_uc002_authentication.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/web/test_uc003_catalogue.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/web/test_uc004_auth_and_catalogue.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  },
+  {
+    "path": "tests/web/test_uc005_staff_authentication.py",
+    "priority": "Critical",
+    "responsibility": "Tests"
+  }
+]

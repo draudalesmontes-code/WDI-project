@@ -1,0 +1,17 @@
+[
+  {
+    "hash": "0d4e9d77c57d89a6360279689d279a60bad97a7e",
+    "message": "feat: deliver the trade catalogue and container runtime",
+    "timestamp": "2026-12-11T20:16:57+01:00"
+  },
+  {
+    "hash": "835ef423ab82a4ba5f3ce6cda5c7a249d9cc404b",
+    "message": "test: verify catalogue workflows and record release evidence",
+    "timestamp": "2026-12-11T20:17:02+01:00"
+  },
+  {
+    "hash": "c6f9670f9baf6e6cade39d1433a8faa5e1e85a6d",
+    "message": "docs: document catalogue requirements, setup and delivery",
+    "timestamp": "2026-12-11T20:17:07+01:00"
+  }
+]

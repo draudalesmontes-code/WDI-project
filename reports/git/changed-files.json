@@ -1,0 +1,1438 @@
+{
+  "committed": [
+    {
+      "path": ".dockerignore",
+      "status": "A",
+      "responsibility": "Configuration",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": ".gitignore",
+      "status": "A",
+      "responsibility": "Configuration",
+      "added": 17,
+      "removed": 0
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 42,
+      "removed": 20
+    },
+    {
+      "path": "BUSINESS_SPEC.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 18,
+      "removed": 8
+    },
+    {
+      "path": "DEVELOPMENT_LOG.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 97,
+      "removed": 0
+    },
+    {
+      "path": "Dockerfile",
+      "status": "A",
+      "responsibility": "Configuration",
+      "added": 40,
+      "removed": 0
+    },
+    {
+      "path": "README.md",
+      "status": "A",
+      "responsibility": "Documentation",
+      "added": 191,
+      "removed": 0
+    },
+    {
+      "path": "TESTING_NOTES.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 50,
+      "removed": 6
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 49,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/application/__init__.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/application/import_catalogue.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 48,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/application/rollback_catalogue.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 22,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/application/search_catalogue.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 114,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/csv_import.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 217,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/entities/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/entities/catalogue_part.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 53,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/entities/catalogue_snapshot.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 112,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/entities/upload_batch.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/pricing.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 38,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/value_objects/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 5,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/domain/value_objects/part_number.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 5,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/catalogue_repository.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 144,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/copy_snapshot_parts.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/create_snapshot.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/insert_accepted_row.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/insert_rejected_row.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/merge_part.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/rollback_parent.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/catalogue/infrastructure/queries/catalogue/select_accepted_rows.sql",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/customer_catalogue/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/customer_catalogue/presentation/__init__.py",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/customer_catalogue/presentation/search_result.py",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/customer_catalogue/routes.py",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 179,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/database/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/database/migration_runner.py",
+      "status": "A",
+      "responsibility": "Database migrations",
+      "added": 32,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/database/migrations/001_initial.sql",
+      "status": "A",
+      "responsibility": "Database migrations",
+      "added": 71,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/db.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 48,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/fixtures/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/fixtures/seed_accounts.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 58,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/application/__init__.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/application/authentication.py",
+      "status": "A",
+      "responsibility": "Application",
+      "added": 135,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/domain/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/domain/entities/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/domain/entities/customer.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 30,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/domain/entities/user_identity.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 71,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/infrastructure/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 5,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/identity/infrastructure/sessions.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 89,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/routes.py",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 6,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/runtime.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 37,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/__init__.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 9,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/csv_schema.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 16,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/money.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 17,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/price_level.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 9,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/role.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/shared/domain/value_objects/stock_status.py",
+      "status": "A",
+      "responsibility": "Domain",
+      "added": 16,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/staff_catalogue/__init__.py",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "backend/app/staff_catalogue/routes.py",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 129,
+      "removed": 0
+    },
+    {
+      "path": "compose.yaml",
+      "status": "A",
+      "responsibility": "Configuration",
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "path": "docs/architecture/system.svg",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "docs/customer-email.md",
+      "status": "A",
+      "responsibility": "Documentation",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": "docs/delivery-note.md",
+      "status": "A",
+      "responsibility": "Documentation",
+      "added": 17,
+      "removed": 0
+    },
+    {
+      "path": "examples/parts-sample.csv",
+      "status": "A",
+      "responsibility": "Infrastructure",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "frontend/static/css/app.css",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "frontend/static/css/catalogue.css",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 27,
+      "removed": 0
+    },
+    {
+      "path": "frontend/styles/app.css",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 113,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/auth/_login_form.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 7,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/auth/customer_login.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/auth/staff_login.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/base.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 17,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/catalogue/_result_card.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/catalogue/search.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 57,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/staff/layout.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/staff/upload.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 40,
+      "removed": 0
+    },
+    {
+      "path": "frontend/templates/staff/upload_preview.html",
+      "status": "A",
+      "responsibility": "Presentation",
+      "added": 42,
+      "removed": 0
+    },
+    {
+      "path": "gunicorn.conf.py",
+      "status": "A",
+      "responsibility": "Configuration",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "package-lock.json",
+      "status": "A",
+      "responsibility": "Dependencies",
+      "added": 1149,
+      "removed": 0
+    },
+    {
+      "path": "package.json",
+      "status": "A",
+      "responsibility": "Dependencies",
+      "added": 6,
+      "removed": 0
+    },
+    {
+      "path": "pyproject.toml",
+      "status": "A",
+      "responsibility": "Dependencies",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/UC-004-findings.md",
+      "status": "M",
+      "responsibility": "Generated reports",
+      "added": 101,
+      "removed": 59
+    },
+    {
+      "path": "reports/verification/bandit.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 639,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/concurrent-http.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 18,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/container-audit.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/container-requirements.txt",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/container-smoke.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 13,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/container-tests.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/duplicate-performance.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 422,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/final-security.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 70,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/final-security.md",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/index.html",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 118,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/performance.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 344,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/pip-audit.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/pytest-results.xml",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/readme-flow.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": "reports/verification/screenshots/customer-bronze-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-bronze-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-bronze-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-bronze-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-gold-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-gold-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-gold-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-gold-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-silver-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-silver-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-silver-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-silver-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/customer-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/docker-customer-gold.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/docker-rollback.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/docker-upload-preview.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-bronze-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-bronze-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-bronze-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-bronze-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-gold-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-gold-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-gold-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-gold-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-silver-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-silver-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-silver-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-silver-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/customer-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-confirmed-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-confirmed-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-login-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-login-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-preview-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-preview-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-rollback-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-rollback-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-upload-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-upload-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/firefox/staff-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-confirmed-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-confirmed-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-login-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-login-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-preview-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-preview-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-rollback-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-rollback-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-upload-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-upload-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/staff-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-bronze-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-bronze-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-bronze-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-bronze-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-gold-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-gold-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-gold-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-gold-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-silver-empty.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-silver-login.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-silver-mobile-stock.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-silver-search.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/customer-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-confirmed-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-confirmed-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-login-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-login-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-preview-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-preview-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-rollback-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-rollback-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-upload-1280.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-upload-390.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/screenshots/webkit/staff-wrong-role.png",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": null,
+      "removed": null
+    },
+    {
+      "path": "reports/verification/security-findings.json",
+      "status": "A",
+      "responsibility": "Generated reports",
+      "added": 108,
+      "removed": 0
+    },
+    {
+      "path": "scripts/verify_concurrent_http.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 99,
+      "removed": 0
+    },
+    {
+      "path": "scripts/verify_container.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 93,
+      "removed": 0
+    },
+    {
+      "path": "scripts/verify_duplicate_imports.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 141,
+      "removed": 0
+    },
+    {
+      "path": "scripts/verify_performance.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 106,
+      "removed": 0
+    },
+    {
+      "path": "specs/use-cases/INDEX.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 3,
+      "removed": 1
+    },
+    {
+      "path": "specs/use-cases/UC-001-import-parts-csv.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 28,
+      "removed": 23
+    },
+    {
+      "path": "specs/use-cases/UC-002-authenticate-trade-customer.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 27,
+      "removed": 23
+    },
+    {
+      "path": "specs/use-cases/UC-003-search-entitled-part.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 11,
+      "removed": 8
+    },
+    {
+      "path": "specs/use-cases/UC-004-verify-critical-behavior.md",
+      "status": "M",
+      "responsibility": "Documentation",
+      "added": 16,
+      "removed": 13
+    },
+    {
+      "path": "specs/use-cases/UC-005-authenticate-seeded-staff.md",
+      "status": "A",
+      "responsibility": "Documentation",
+      "added": 59,
+      "removed": 0
+    },
+    {
+      "path": "specs/use-cases/UC-006-responsive-workspace-and-tier-display.md",
+      "status": "A",
+      "responsibility": "Documentation",
+      "added": 56,
+      "removed": 0
+    },
+    {
+      "path": "tests/browser/conftest.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 51,
+      "removed": 0
+    },
+    {
+      "path": "tests/browser/test_uc001_staff_import_browser.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 50,
+      "removed": 0
+    },
+    {
+      "path": "tests/browser/test_uc004_customer_catalogue.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 42,
+      "removed": 0
+    },
+    {
+      "path": "tests/browser/test_uc005_separate_login_pages.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 31,
+      "removed": 0
+    },
+    {
+      "path": "tests/domain/test_csv_import.py",
+      "status": "M",
+      "responsibility": "Tests",
+      "added": 29,
+      "removed": 1
+    },
+    {
+      "path": "tests/domain/test_pricing.py",
+      "status": "M",
+      "responsibility": "Tests",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "tests/domain/test_snapshots.py",
+      "status": "M",
+      "responsibility": "Tests",
+      "added": 5,
+      "removed": 7
+    },
+    {
+      "path": "tests/integration/test_container_runtime.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 26,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_database_migrations.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 32,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_duplicate_heavy_import.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 63,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_uc001_catalogue_import.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 171,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_uc002_sessions.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 96,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_uc003_search.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 48,
+      "removed": 0
+    },
+    {
+      "path": "tests/integration/test_uc004_route_contracts.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 61,
+      "removed": 0
+    },
+    {
+      "path": "tests/web/test_uc001_staff_import.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 131,
+      "removed": 0
+    },
+    {
+      "path": "tests/web/test_uc002_authentication.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 157,
+      "removed": 0
+    },
+    {
+      "path": "tests/web/test_uc003_catalogue.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 80,
+      "removed": 0
+    },
+    {
+      "path": "tests/web/test_uc004_auth_and_catalogue.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 44,
+      "removed": 0
+    },
+    {
+      "path": "tests/web/test_uc005_staff_authentication.py",
+      "status": "A",
+      "responsibility": "Tests",
+      "added": 97,
+      "removed": 0
+    }
+  ],
+  "remaining": [
+    " M docs/.DS_Store",
+    " M specs/.DS_Store",
+    " M tests/.DS_Store"
+  ],
+  "preexisting": "All implementation groups were in progress in the worktree at the initial Git inspection. File authorship is unavailable."
+}
