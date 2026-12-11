@@ -23,7 +23,7 @@
   <rect x="680" y="220" width="320" height="105" class="box" fill="#fef3c7"/>
   <text x="840" y="258" text-anchor="middle" class="title">Staff operations</text>
   <text x="840" y="284" text-anchor="middle" class="label">import, preview, rollback</text>
-  <text x="840" y="306" text-anchor="middle" class="small">price-level administration</text>
+  <text x="840" y="306" text-anchor="middle" class="small">catalogue snapshots and rollback</text>
   <rect x="290" y="420" width="520" height="90" class="box" fill="#ede9fe"/>
   <text x="550" y="457" text-anchor="middle" class="title">Shared domain and persistence</text>
   <text x="550" y="483" text-anchor="middle" class="label">validation, snapshots, SQLite transactions</text>

@@ -1,6 +1,9 @@
 # UC-004 — Verify critical behavior
 
-Status: **Implementation plan; awaiting developer approval.**
+> **Scope update.** UC-005 superseded the original development staff context with a shared password login and a server-resolved STAFF session. UC-006 defines the responsive workspace and tier display. Original slice estimates, approval notes and verification results below describe their historical checkpoints.
+
+
+Status: **Implemented verification: executable tests, browser screenshots, performance baseline and security audit evidence collected.**
 
 This use case is a cross-cutting verification slice. It defines the executable pytest and Playwright coverage required to establish confidence in every approved P0 flow. It does not add product behavior, a new route, or a new persistence model.
 
@@ -19,7 +22,7 @@ Give the developer reliable, repeatable evidence that the implemented Flask/Jinj
 | Entitled search result and price/stock projection | REQ-005–REQ-006, REQ-008, NFR-003, NFR-005 | BR-001–BR-005, BR-008, BR-012, INV-001–INV-004 | UC-003 |
 | Cross-cutting automated verification | REQ-008, NFR-001 | All applicable P0 rules and invariants | UC-004 |
 
-The approved scope includes seeded development staff context, a future staff login/session system, seeded read-only customer price levels, and no staff price-level editing. Signup, password reset, account editing, deployment, ordering, and payment behavior are intentionally outside this verification package.
+The current scope includes shared seeded staff login and read-only garage price levels. Signup, password reset, account editing, deployment, ordering, and payment behavior are intentionally outside this verification package.
 
 ## 2. Actors, preconditions and triggers
 
@@ -27,14 +30,14 @@ The approved scope includes seeded development staff context, a future staff log
 
 - **Developer/maintainer** — runs pytest and Playwright and uses failures to identify regressions.
 - **Trade customer/garage user** — browser actor used to verify login, customer isolation, search, price, and stock behavior.
-- **Seeded staff development context** — browser actor used to verify upload, confirmation, cancellation, and rollback. It is not treated as production staff authentication.
+- **Seeded staff session** — browser actor used to verify upload, confirmation, cancellation, and rollback. This actor signs in through UC-005.
 - **System under test** — Flask routes, application services, domain functions, SQLite database, Jinja templates, Tailwind/daisyUI presentation, and seeded fixtures.
 
 ### Preconditions
 
 - Approved `BUSINESS_SPEC.md` and `ARCHITECTURE.md` remain authoritative.
 - The application can be created with a test configuration using a temporary SQLite database.
-- Seed data includes one staff context and at least three customer accounts representing Bronze, Silver, and Gold, plus a known catalogue.
+- Seed data includes one staff user and three garage accounts representing Bronze, Silver, and Gold, plus a known catalogue.
 - The browser suite can start the Flask application against an isolated test database; it must not use a developer’s local database or external service.
 - The domain contracts already documented in `tests/domain/` are retained and completed by the corresponding production implementation.
 
@@ -116,13 +119,13 @@ Integration tests should inspect observable committed state through a separate c
 ## 8. Authorization and security rules
 
 - Customer identity, role, customer association, and price level are authoritative only when resolved by the backend session/database.
-- Customer routes require an authenticated customer; staff routes require the seeded staff development context for this slice.
+- Customer routes require an authenticated customer; staff routes require the seeded staff session for this slice.
 - A customer cannot view another customer’s account or pricing, including by changing query parameters, form fields, cookies, or request payloads.
 - Login failures are generic and do not reveal whether an account exists. Passwords are never asserted in plaintext or logged by tests.
 - Session cookies must be HTTP-only and SameSite; state-changing forms require POST and CSRF protection as specified by the approved architecture.
 - Upload batch IDs and snapshot IDs must be authorization-checked; a customer or unrelated actor must not read or mutate staff resources.
 - SQL assertions should include parameterized inputs and search strings that attempt injection; the expected result is safe handling, not a database error or data leak.
-- Tests must not introduce staff price-level editing, a production staff login flow, signup, password reset, account editing, or deployment behavior.
+- Tests must not introduce staff price-level editing, staff account management, signup, password reset, account editing, or deployment behavior.
 
 ## 9. Browser evidence and visual verification
 
@@ -179,7 +182,7 @@ The report must include:
 | Performance | Measurements, query-plan observations, and comparison with the previous baseline when available |
 | Findings | ID, severity, affected use case, reproduction steps, evidence, and current impact |
 | Future fixes | Proposed remediation, priority, owner, and whether it is inside or outside current scope |
-| Limitations | Test-only assumptions, seeded staff context, and why results are not production certification |
+| Limitations | Test-only assumptions, seeded staff identity, and why results are not production certification |
 
 Use severity levels `Critical`, `High`, `Medium`, `Low`, and `Informational`. Findings must be recorded even when the fix is deferred.
 
@@ -286,7 +289,7 @@ The implementation must reuse the approved directory structure and existing conv
 ## 17. Concrete implementation sequence
 
 1. Preserve and complete the existing TDD Agent domain contracts; verify their traceability to the acceptance criteria above.
-2. Add isolated SQLite/application fixtures with seeded staff context, Bronze/Silver/Gold customers, root snapshot, and known sample parts.
+2. Add isolated SQLite/application fixtures with seeded staff identity, Bronze/Silver/Gold customers, root snapshot, and known sample parts.
 3. Implement integration tests for preview persistence, active-pointer stability, confirmation merge, invalid-row exclusion, cancellation, confirm-once, and rollback.
 4. Implement Flask boundary tests for login/session lifecycle, role guards, CSRF, safe error responses, customer projection, active-snapshot scope, and tamper resistance.
 5. Add Playwright application startup and deterministic test-data reset.
@@ -303,7 +306,7 @@ The implementation must reuse the approved directory structure and existing conv
 - **Testing only domain functions** could miss authorization or projection leaks. Require Flask integration and browser assertions for server-controlled identity and rendered output.
 - **SQLite transaction leakage** could leave an active pointer or batch half-updated. Use separate-connection checks and explicit failure-path assertions.
 - **Browser tests may be brittle** if they depend on styling markup. Select accessible labels/roles and user-visible text; avoid incidental classes.
-- **Development staff context may be mistaken for production security.** Keep tests and documentation explicit that staff login/session is future work.
+- **Fixtures could mask missing authorization.** Sign in through `/staff/login` before exercising staff operations. Verify each login page rejects the other account role before creating a session.
 - **Timebox pressure** may tempt broad coverage of excluded account features. Keep all effort on P0 flows and the matrix above.
 
 ### Recommended budget
@@ -316,16 +319,16 @@ All P0 domain contracts, real SQLite transaction tests for import/rollback, Flas
 
 ### Deferred improvements
 
-Cross-browser matrix expansion, accessibility automation beyond smoke assertions, large-scale load testing, mutation testing, production staff authentication, customer account administration, and deployment verification. Baseline performance and vulnerability checks are current-scope verification; production-grade certification is deferred.
+Cross-browser matrix expansion, accessibility automation beyond smoke assertions, large-scale load testing, mutation testing, production account provisioning, customer account administration, and deployment verification. Baseline performance and vulnerability checks are current-scope verification; production-grade certification is deferred.
 
 ## 19. Approval status
 
-**Pending developer approval.** Approval is requested for:
+**Approved for implementation by the developer.** Verification covers:
 
 - the cross-cutting scope and traceability to REQ-008 and UC-001–UC-003;
 - the split of pure domain tests to the TDD Agent and integration/browser flow tests to this use-case agent;
 - the isolated SQLite and real Flask/Jinja/Playwright test strategy;
 - the acceptance criteria, security assertions, and concrete expected test files;
-- the explicit exclusion of staff price-level editing, production staff login, signup, password reset, account editing, and deployment.
+- the explicit exclusion of staff price-level editing, staff account provisioning, signup, password reset, account editing, and deployment.
 
-After approval, the use-case agent may add the assigned flow tests only, execute them, record actual results, and request final approval before the package is handed to the Implementation Agent. No production application code is authorized by this document.
+Actual results, screenshots, baseline measurements and findings are recorded in `reports/verification/index.html`. Unperformed browser-engine/load/certification checks remain explicitly excluded from the results.

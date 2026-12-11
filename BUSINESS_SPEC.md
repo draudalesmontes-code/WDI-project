@@ -31,8 +31,8 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 
 ### In scope (brief)
 
-- A small web app with two or three seeded test garages.
-- Customer login; no signup or password reset.
+- The demo includes three seeded garages and one seeded staff account.
+- Shared customer and staff login with role-specific landing pages.
 - Staff CSV upload of part number, description, list price and stock.
 - Search by part; display customer-specific price and stock status.
 - Bronze 10%, Silver 15%, Gold 20% discounts, ex VAT.
@@ -56,6 +56,8 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 - **REQ-005 [P0, stated]** A logged-in customer can search for a part and see its description, own price and stock status.
 - **REQ-006 [P0, stated]** Prices are calculated from list price using Bronze 10%, Silver 15% or Gold 20% discount, ex VAT.
 - **REQ-008 [P0, stated]** The app includes automated tests for critical import, access, pricing and stock behavior.
+- **REQ-009 [approved extension]** Seeded staff can sign in and out using the shared session lifecycle.
+- **REQ-010 [approved extension]** Staff can use the full-width responsive workspace. Garages see a colored, labelled tier badge beside logout and their own tier-labelled result price.
 
 ## 6. Non-functional requirements
 
@@ -75,11 +77,11 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 
 ### Current identity model
 
-- Seed one staff account and two or three customer accounts as development fixtures.
+- Seed one staff account and one garage for each of Bronze, Silver and Gold.
 - Store each account’s role and customer association where applicable.
 - Customer identity and customer pricing must be derived server-side; browser input cannot select a customer or price level.
-- The current implementation may exercise staff workflows through the seeded development account/context; this is not a production authentication system.
-- A proper staff login/session system is a future enhancement and must replace the development-only staff access before deployment.
+- Customers use **Customer login** at `/login`; staff use **Staff login** at `/staff/login`. The pages accept only their respective stored account roles, with generic rejection before creating or rotating a session. Both reuse password verification and session persistence. Successful staff sessions open `/staff/uploads`; garage sessions open `/catalogue`. Logout returns to the corresponding login page.
+- Every protected route resolves the opaque session against SQLite and enforces the stored role.
 - Signup, password reset, email verification, and account editing are excluded for now.
 
 ## 8. Value objects
@@ -108,8 +110,10 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 - **BR-008 [decided]** Zero stock displays “Out of stock”; positive stock displays “In stock”. Stock quantity is not shown to customers.
 - **BR-009 [decided]** Valid rows are staged as a new catalogue snapshot. Invalid rows are excluded and reported. The new snapshot merges accepted changes into the previous catalogue; parts absent from the upload remain available.
 - **BR-010 [decided]** A confirmed import becomes the current snapshot. The previous snapshot is retained and can be activated immediately through rollback.
-- **BR-011 [decided]** Seeded staff and customer accounts are included as development fixtures. Customer identity/pricing remains server-controlled. A production staff login/session system is deferred as a future enhancement; development-only staff access must not be presented as production security.
+- **BR-011 [decided]** Both roles authenticate with the seeded password hash through separate customer and staff login pages. Each page rejects the other role before session creation or rotation. Staff have no garage or price tier.
 - **BR-012 [decided]** Customer price levels are preconfigured in seeded data and are read server-side for every search. Staff price-level editing is future work.
+- **BR-013 [decided]** A preview with zero effective valid rows cannot be confirmed and must leave the active catalogue unchanged.
+- **BR-014 [decided]** Display the signed-in customer's own membership tier beside logout and alongside their part prices; do not expose other customers' tiers or prices.
 
 ## 11. Invariants
 
@@ -133,12 +137,15 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 - **UC-003 Search and view entitled part** — Customer; find availability and own ex-VAT price. REQ-005–006, BR-001–005, INV-003–004. Priority P0. Depends on UC-002 and a valid catalogue.
 - **UC-004 Verify critical behavior** — Developer; establish confidence through automated tests for import, access, seeded pricing, stock, snapshots, and rollback. REQ-008. Priority P0. Depends on UC-001–003.
 
+- **UC-005 Authenticate seeded staff** — Staff access to import and recovery. REQ-009, BR-011, NFR-006.
+- **UC-006 Use the responsive workspace and tier display** — Staff and garages. REQ-010, REQ-005–006, NFR-003/005.
+
 ## 14. Decisions and deferred questions
 
 1. **Duplicate `BRK-1042` — decided:** last valid row wins, with a visible warning and row-level details.
 2. **Bad upload — decided:** valid rows are merged into a new staged snapshot; invalid rows are excluded; the previous snapshot remains available for immediate rollback.
 3. **Stock display — decided:** show only “In stock” or “Out of stock”; do not expose quantities.
-4. **Authentication — decided/deferred:** use seeded accounts and server-controlled development identity for the current implementation. A proper staff login/session system is explicitly a future enhancement. Signup, password reset, account editing, and broader identity management remain excluded.
+4. **Authentication — decided:** UC-005 supersedes the earlier development staff context with a shared password login and role-checked session.
 5. **Currency/rounding — decided:** standard two-decimal monetary display; no VAT calculation.
 6. **Account administration — deferred:** no price-level editing, account editing, signup, password reset, or customer-management UI. Price levels are seeded only.
 
@@ -146,8 +153,11 @@ For the assessment, optimize for a credible end-to-end demonstration and clear h
 
 - 2026-12-11 — Initial draft created from the provided Ballykeel Motor Factors practical-task brief. No prior approved specification exists.
 - 2026-12-11 — Decisions recorded: valid-row merge with versioned snapshots and rollback, status-only stock display, two-decimal prices, seeded development identities, future staff login, and deferred account administration.
+- 2026-12-11 — Decision added: previews with zero effective valid rows are rejected at confirmation.
 - 2026-12-11 — Business specification approved by the developer for implementation.
+
+- 2026-12-11 — UC-005 superseded the original staff-login deferral. UC-006 added the full-width staff workspace and tier-specific display.
 
 ## Code-scope decision
 
-The approved code scope is seeded development identities, CSV validation and preview, valid-row merge, versioned catalogue snapshots, immediate rollback, status-only stock display, two-decimal prices, customer-specific pricing, and automated tests. A production staff login/session system is future work. Submission-only artefacts, deployment, signup, password reset, and account-editing screens are excluded.
+The approved scope includes shared seeded login, CSV validation and preview, versioned merge and rollback, own-tier two-decimal ex-VAT pricing, status-only stock, responsive role-specific screens and automated tests. Deployment, signup, reset and price-level editing remain outside scope.

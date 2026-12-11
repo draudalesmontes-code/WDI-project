@@ -1,6 +1,9 @@
 # UC-003 — Search and view entitled part
 
-Status: **Implementation plan; pending developer approval.**
+> **Scope update.** UC-005 superseded the original development staff context with a shared password login and a server-resolved STAFF session. UC-006 defines the responsive workspace and tier display. Original slice estimates, approval notes and verification results below describe their historical checkpoints.
+
+
+Status: **Implemented and verified: pricing, active-snapshot search, projection, indexes and browser journeys passed.**
 
 ## 1. Objective and requirement traceability
 
@@ -22,7 +25,7 @@ Provide an authenticated trade customer with a safe catalogue search. The custom
 | NFR-005 | Use deterministic integer-cent rounding and exactly two displayed decimals. |
 | NFR-006 | Use the authenticated server-side session and protected customer route. |
 
-Out of scope: staff price-level editing, production staff login/session administration, signup, password reset, account editing, ordering, checkout, payments, VAT calculation, quantity display, deployment, and arbitrary/fuzzy full-text search.
+Out of scope: staff price-level editing, production account administration, signup, password reset, account editing, ordering, checkout, payments, VAT calculation, quantity display, deployment, and arbitrary/fuzzy full-text search.
 
 ## 2. Actors, preconditions, and trigger
 
@@ -30,7 +33,7 @@ Out of scope: staff price-level editing, production staff login/session administ
 
 - **Primary actor:** authenticated seeded trade customer/garage user.
 - **Supporting actors:** Flask application, SQLite persistence, Jinja/Tailwind/daisyUI presentation, and the seeded customer/price-level data.
-- **Excluded actor for this use case:** staff. Staff may have a development context for UC-001, but UC-003 exposes no staff catalogue-management behavior.
+- **Excluded actor for this use case:** staff. Staff use a UC-005 session for UC-001, but UC-003 exposes no staff catalogue-management behavior.
 
 ### Preconditions
 
@@ -68,7 +71,7 @@ The backend trims surrounding whitespace and performs a bounded, parameterized s
 | Condition | Expected behavior |
 |---|---|
 | Missing, expired, revoked, or malformed session | Redirect to `/login` with a safe message; perform no catalogue query. |
-| Authenticated staff/development context requests `/catalogue` | Reject with the project’s protected-route policy (redirect or safe 403); do not expose customer pricing. |
+| Authenticated staff session requests `/catalogue` | Reject with the project’s protected-route policy (redirect or safe 403); do not expose customer pricing. |
 | Session user has no customer, or customer has an invalid/missing level | Treat as an authorization/data-integrity failure; return a safe error and log diagnostic identifiers without exposing pricing internals. No result is rendered. |
 | No active snapshot | Render a safe catalogue-unavailable state; do not fail with a database traceback. |
 | Blank or whitespace-only query | Render the search form and a clear prompt/empty state without returning the full catalogue. |
@@ -280,14 +283,14 @@ Potentially affected existing behavior: customer route registration, session gua
 
 ## 16. Approval status
 
-**Specification:** pending developer approval.
+**Specification:** Approved for implementation by the developer.
 
-**Material decisions requiring approval:**
+**Implemented approved decisions:**
 
 - Customer search is exact/prefix, case-insensitive, trimmed, parameterized, and scoped to the active snapshot; blank query does not enumerate the catalogue.
 - The use case is read-only and has no write transaction; one request-scoped read boundary keeps the selected active snapshot, customer level, and rows consistent.
 - Customer responses contain only part number, description, formatted ex-VAT net price, and “In stock”/“Out of stock”.
-- Seeded customer price levels are read-only; no staff price-level editing or production staff login is introduced.
+- Seeded customer price levels are read-only; no staff price-level editing or account provisioning is introduced.
 - Domain pricing/stock tests remain assigned to the TDD Agent; this agent owns orchestration, persistence, authorization, projection, and browser-flow tests.
 
-**Post-approval work:** mark this report approved, record material decisions in `DEVELOPMENT_LOG.md`, implement the assigned UC-003 flow tests, execute them, report actual status, and request final approval before handing the package to the Implementation Agent. No application production code is authorized by this document.
+**Implementation handoff:** Completed with focused integration/web tests, canonical pricing rules, NOCASE index range lookups and real customer browser evidence. See `reports/verification/index.html`.

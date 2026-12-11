@@ -1,12 +1,15 @@
 # UC-001 — Staff import parts CSV
 
-Status: **Proposed implementation plan — awaiting developer approval**  
+> **Scope update.** UC-005 superseded the original development staff context with a shared password login and a server-resolved STAFF session. UC-006 defines the responsive workspace and tier display. Original slice estimates, approval notes and verification results below describe their historical checkpoints.
+
+
+Status: **Implemented and verified: domain, SQLite, Flask and desktop/mobile Chromium tests passed.**
 Priority: **P0**  
 Scope: **Staff CSV upload, row validation, duplicate warnings, preview, confirm, merged immutable snapshots, active pointer, and immediate rollback.**
 
 ## 1. Objective and requirement traceability
 
-Enable the seeded development staff context to safely refresh the parts catalogue from a CSV. The staff member must be able to identify malformed rows before activation, see duplicate resolution warnings, confirm a valid-row merge, and immediately restore the preceding catalogue without deleting snapshot history.
+Enable the authenticated staff user to safely refresh the parts catalogue from a CSV. The staff member must be able to identify malformed rows before activation, see duplicate resolution warnings, confirm a valid-row merge, and immediately restore the preceding catalogue without deleting snapshot history.
 
 Traceability:
 
@@ -19,7 +22,8 @@ Traceability:
 | BR-007 | Duplicate part numbers are processed in file order; the last valid occurrence wins, invalid duplicates do not overwrite it, and duplicate occurrences are warned. |
 | BR-009 | Accepted rows are merged into a new snapshot; omitted existing parts remain available. |
 | BR-010 | Confirmation activates a retained child snapshot; rollback activates its parent without deletion. |
-| BR-011 | Current staff access is a seeded development context; production staff login is future work. |
+| BR-013 | A preview with zero effective valid rows cannot be confirmed. |
+| BR-011 | Staff access requires the seeded STAFF session established in UC-005. |
 | INV-004/INV-005 | Effective parts are valid; invalid input cannot crash the system or create invalid catalogue data. |
 | NFR-001/002 | Fits the timebox and fails safely with actionable feedback. |
 
@@ -29,15 +33,15 @@ Out of scope: staff login/session implementation, staff price-level editing, cus
 
 ### Actors
 
-- **Primary actor:** seeded Ballykeel staff user/development staff context.
+- **Primary actor:** seeded Ballykeel staff user with a valid STAFF session.
 - **Supporting actors:** Flask application, CSV validation/import domain functions, SQLite persistence, and browser UI.
-- **Unauthorised/incorrect actors:** anonymous users and customer users must not execute staff mutations. A future staff login system is not part of this use case.
+- **Unauthorised/incorrect actors:** anonymous users and customer users must not execute staff mutations. UC-005 establishes the required staff session.
 
 ### Preconditions
 
 - Flask is configured with the approved SQLite database and schema.
-- Foreign keys are enabled and seed data includes one staff user/context, an initial catalogue snapshot, and `app_state.active_snapshot_id`.
-- The staff request is established by the server-controlled seeded staff context; browser-supplied role or user identifiers are ignored.
+- Foreign keys are enabled and seed data includes one staff user, an initial catalogue snapshot, and `app_state.active_snapshot_id`.
+- The staff request is established by the server-resolved STAFF session; browser-supplied role or user identifiers are ignored.
 - The submitted file is a CSV within configured size, encoding, and row-count limits.
 - Existing catalogue snapshots, if any, are immutable and have a valid parent chain.
 
@@ -53,7 +57,7 @@ Out of scope: staff login/session implementation, staff price-level editing, cus
 
 1. Staff opens `GET /staff/uploads` and receives the Jinja upload form.
 2. Staff submits the multipart CSV to `POST /staff/uploads` with a CSRF token.
-3. The route verifies the seeded staff context and delegates to the import application service.
+3. The route verifies the seeded staff identity and delegates to the import application service.
 4. The service enforces file limits, decodes the CSV safely, validates the required headers, and validates every row independently:
    - non-empty part number and description;
    - non-negative list price with at most two decimal places, converted to integer cents;
@@ -92,7 +96,7 @@ Out of scope: staff login/session implementation, staff price-level editing, cus
 | A2 | Missing required header: reject the input as a file-level validation error naming the missing header; no catalogue mutation. |
 | A3 | Missing required field, malformed price, more than two price decimals, negative price/stock, or non-integer stock: reject only that row with row number/reason; valid rows continue. |
 | A4 | Duplicate part number: warn for each occurrence and show the winning valid row. A later invalid duplicate remains rejected and cannot overwrite a valid row. |
-| A5 | CSV has no valid effective rows: persist/show the preview if structurally valid, but confirmation must either be disabled or safely produce a no-op policy approved for implementation; preferred behavior is to reject confirmation with an explanatory message and leave the active snapshot unchanged. |
+| A5 | Approved BR-013: persist/show a structurally valid preview with zero effective valid rows, disable confirmation, and reject direct confirmation requests without changing the active snapshot. |
 | A6 | Preview batch is cancelled: mark it `CANCELLED`; no snapshot or pointer change. |
 | A7 | Preview batch is already `CONFIRMED` or `CANCELLED`: reject repeat confirm/cancel without creating another snapshot or changing the pointer. |
 | A8 | Batch is missing, belongs to another staff context, or has an invalid state: return a safe 404/409 response without exposing row data. |
@@ -100,7 +104,7 @@ Out of scope: staff login/session implementation, staff price-level editing, cus
 | A10 | Root snapshot has no parent: report rollback unavailable; retain the root as active and do not delete data. |
 | A11 | Anonymous/customer request to any staff route: deny or redirect according to the shared route policy; never rely on hidden UI controls as authorization. |
 
-The no-valid-row confirmation behavior in A5 is an implementation detail requiring developer confirmation if the existing application has a different established convention. It must not be resolved by silently activating an empty catalogue.
+The developer approved A5 under BR-013: zero-effective-row previews cannot be confirmed.
 
 ## 5. Backend responsibilities
 
@@ -127,7 +131,7 @@ resolve_duplicates(accepted_rows) -> ResolvedRows
 ## 6. Frontend responsibilities
 
 - Jinja-rendered pages styled with Tailwind/daisyUI, with accessible labels, focusable controls, semantic tables, and clear success/error alerts.
-- Upload form: CSV file input, accepted format/limits, submit control, and staff-context notice that this is development-only access.
+- Upload form: CSV file input, accepted format/limits, submit control, and staff account and logout controls.
 - Preview page: accepted/effective count, rejected count, warning count, row-level error table, duplicate warning table identifying part number and winning row, and explicit Confirm/Cancel actions.
 - Confirmed result: active snapshot identifier or human-readable version timestamp, outcome counts, and rollback action when a parent exists.
 - Rollback result/error: clear confirmation of restored parent or unavailable-root state.
@@ -176,7 +180,7 @@ Rollback is one-step to the immediate parent, preserves all snapshots/upload his
 ## 8. Authorization and security rules
 
 - All staff routes use an explicit `staff_required` guard before application work.
-- Current staff access is the seeded development context only. It must be clearly labelled as non-production; do not implement or imply a production staff login in this use case.
+- Staff routes require a live STAFF session from `/staff/login`, which accepts staff accounts only.
 - Never trust hidden fields, query parameters, CSV values, or browser-supplied role/user/snapshot IDs to establish authority.
 - Batch reads/mutations are constrained to the server-authorized staff context. Unknown or unauthorized batches return a safe response without revealing existence or contents beyond the established route policy.
 - All state changes use POST plus CSRF protection. No GET endpoint mutates catalogue state.
@@ -188,7 +192,7 @@ Rollback is one-step to the immediate parent, preserves all snapshots/upload his
 ## 9. Reliable execution flow diagram
 
 ```text
-[Seeded staff context]
+[Seeded staff identity]
           |
           v
 [GET /staff/uploads: render form]
@@ -251,7 +255,7 @@ Rollback is one-step to the immediate parent, preserves all snapshots/upload his
 
 | ID | Given / When / Then | Traceability |
 |---|---|---|
-| UC-001-AC-01 | **Given** a seeded staff context and valid CSV headers, **when** staff uploads the file, **then** the backend accepts the multipart request, persists a `PREVIEWED` batch, and displays accepted rows/counts. | REQ-001, REQ-002 |
+| UC-001-AC-01 | **Given** a seeded staff identity and valid CSV headers, **when** staff uploads the file, **then** the backend accepts the multipart request, persists a `PREVIEWED` batch, and displays accepted rows/counts. | REQ-001, REQ-002 |
 | UC-001-AC-02 | **Given** rows with missing fields, missing price, malformed numeric values, negative price/stock, or non-integer stock, **when** preview runs, **then** each invalid row is rejected with row number and reason, valid rows remain visible, and the request does not crash. | REQ-002, BR-006, INV-004/005 |
 | UC-001-AC-03 | **Given** duplicate part numbers including `BRK-1042` with valid different prices and an invalid later duplicate, **when** preview runs, **then** every duplicate occurrence is warned, the last valid occurrence is the effective row, and the invalid occurrence cannot overwrite it. | REQ-003, BR-007 |
 | UC-001-AC-04 | **Given** a persisted preview, **when** staff views it again, **then** the same row outcomes and warnings are shown from server-side persisted data; browser edits cannot change confirmation input. | BR-006/007, NFR-002 |
@@ -265,6 +269,7 @@ Rollback is one-step to the immediate parent, preserves all snapshots/upload his
 | UC-001-AC-12 | **Given** an anonymous or customer request, **when** it targets a staff mutation route, **then** the request is denied/redirected by server-side role authorization and no upload, confirmation, or rollback occurs. | BR-011, security rules |
 | UC-001-AC-13 | **Given** a valid CSV with zero stock, **when** it is confirmed, **then** the stored stock quantity is zero and downstream catalogue behavior can render “Out of stock”; no customer-visible quantity policy is changed here. | REQ-003, BR-008 |
 | UC-001-AC-14 | **Given** an oversized, undecodable, empty, or structurally invalid file, **when** staff submits it, **then** a safe actionable error is rendered, no preview is activated, and the active pointer is unchanged. | NFR-002, INV-005 |
+| UC-001-AC-15 | **Given** a persisted preview has zero effective valid rows, **when** staff attempts to confirm it, **then** confirmation is rejected, no child snapshot is created, and the active pointer remains unchanged. | BR-013, INV-005 |
 
 ## 11. Automated test matrix and responsibility allocation
 
@@ -298,7 +303,7 @@ The existing domain tests are RED contracts and are not claimed as executed by t
 ### Dependencies
 
 - Approved `BUSINESS_SPEC.md` and `ARCHITECTURE.md`.
-- Seeded staff context, initial catalogue snapshot, and database initialization.
+- Seeded staff identity, initial catalogue snapshot, and database initialization.
 - SQLite schema/migrations and transaction helper with foreign keys enabled.
 - Domain contracts for CSV parsing, duplicate resolution, and snapshot transitions.
 - Flask app factory, route guards/CSRF convention, Jinja base layout, Tailwind/daisyUI assets.
@@ -316,7 +321,7 @@ Paths follow the approved architecture and should be reconciled with the actual 
 | `backend/app/catalogue/domain/snapshots.py` | Pure snapshot merge/state rules if not already present. |
 | `backend/app/catalogue/imports.py` or approved catalogue application module | Preview, confirm, cancel, rollback orchestration and transaction boundaries. |
 | `backend/app/staff/routes.py` | Staff upload, preview, confirm, cancel, rollback HTTP handlers and authorization integration. |
-| `frontend/templates/staff/upload.html` | Upload form and development-context guidance. |
+| `frontend/templates/staff/upload.html` | Native CSV picker and staff workspace controls. |
 | `frontend/templates/staff/upload_preview.html` | Summary, row outcomes, warnings, confirm/cancel/rollback actions. |
 | `tests/integration/test_catalogue_import.py` | SQLite persistence, atomicity, merge, state transitions. |
 | `tests/web/test_staff_import.py` | Flask route authorization and response contracts. |
@@ -328,7 +333,7 @@ No files outside this assigned report are changed by the current planning task. 
 
 1. Obtain developer approval for this specification, the A5 no-effective-row policy, route responses, and test allocation.
 2. Inspect existing app/db/module conventions and reuse existing schema or domain contracts where present.
-3. Add/verify migration and seed fixtures for immutable snapshots, active pointer, upload batches/rows, and seeded staff context.
+3. Add/verify migration and seed fixtures for immutable snapshots, active pointer, upload batches/rows, and seeded staff identity.
 4. Implement or complete domain RED contracts for row validation, duplicate resolution, and snapshot state transitions; run focused domain tests.
 5. Implement SQLite persistence helpers and the preview transaction; add integration tests proving the pointer is unchanged.
 6. Implement confirm/cancel/rollback application services with explicit state checks and atomic transactions; add failure/atomicity integration tests.
@@ -354,7 +359,7 @@ Recommended budget within the approved four-hour target:
 | Focused verification and documentation | 20 min |
 | **Total** | **200 min** |
 
-Minimum viable implementation: valid-row preview, row errors, duplicate warnings, persisted preview, atomic confirm with merged immutable child, active pointer, one-step rollback, staff authorization, and focused pytest/Flask tests. Deferred improvements: richer upload history UI, arbitrary snapshot selection, background processing, CSV export, production staff authentication, and fuzzy search.
+Minimum viable implementation: valid-row preview, row errors, duplicate warnings, persisted preview, atomic confirm with merged immutable child, active pointer, one-step rollback, staff authorization, and focused pytest/Flask tests. Deferred improvements: richer upload history UI, arbitrary snapshot selection, background processing, CSV export, production account provisioning, and fuzzy search.
 
 Primary risks and mitigations:
 
@@ -362,14 +367,14 @@ Primary risks and mitigations:
 - **Browser tampering with preview data:** persist row outcomes server-side and confirm only by batch ID/state.
 - **Duplicate ambiguity:** preserve file order, distinguish invalid from valid rows, and show winning row explicitly.
 - **Large/malformed files:** enforce limits before full processing while retaining row-level errors for accepted input.
-- **Scope drift into authentication/admin:** use seeded staff context and keep price-level editing and production login deferred.
+- **Scope drift into authentication/admin:** use UC-005 for identity and keep price-level editing outside the import workflow.
 - **Test infrastructure not yet present:** record tests as pending only when dependencies are genuinely unavailable; never report unexecuted tests as passing.
 
 ## 15. Approval status
 
-**Specification status:** Awaiting developer approval.  
+**Specification status:** Approved for implementation by the developer.
 **Business scope:** Approved in `BUSINESS_SPEC.md`.  
 **Architecture:** Approved in `ARCHITECTURE.md`.  
-**Material decision requiring confirmation:** A5 recommends rejecting confirmation when a structurally valid upload has no effective valid rows, preserving the active catalogue.  
-**Implementation status:** No production application code implemented by this document rewrite.  
-**Flow-test status:** Not yet implemented; after approval, add and execute the assigned integration, web, and Playwright tests, record actual results, and request final approval before handoff.
+**Material decision confirmed:** A5/BR-013 rejects confirmation when a structurally valid upload has no effective valid rows, preserving the active catalogue.
+**Implementation status:** Implemented using canonical catalogue domain/application/infrastructure and staff routes.
+**Flow-test status:** SQLite, Flask, and real desktop/mobile Playwright tests pass. See `reports/verification/index.html` for results and screenshots.

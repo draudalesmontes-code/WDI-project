@@ -7,7 +7,7 @@ This design is intentionally small enough for the stated four-hour timebox. It i
 
 ## 1. Technical objectives and constraints
 
-- Deliver the P0 flows: seeded customer identity, seeded staff context, customer catalogue search, staff CSV preview/confirm, and rollback.
+- Deliver the P0 flows: seeded customer identity, seeded staff authentication, customer catalogue search, staff CSV preview/confirm, and rollback.
 - Keep customer pricing private and derive it from the authenticated customer’s current level.
 - Treat malformed CSV rows as data-quality results, not application failures.
 - Keep every confirmed catalogue version recoverable without deleting prior data.
@@ -27,8 +27,8 @@ Confirmed requirements are in `BUSINESS_SPEC.md`. Assumptions introduced here ar
 | Database | SQLite 3 | Transactional, zero-service persistence appropriate for a small demo; not a claim of multi-instance production scalability. |
 | Database access | Python `sqlite3` with small explicit query functions | Avoids ORM configuration and makes snapshot transactions visible. Do not add a repository abstraction unless repeated access patterns justify it. |
 | Customer identity | Seeded customer accounts with server-controlled identity | Supports deterministic customer-price testing without signup or password recovery. |
-| Staff identity (current slice) | Seeded staff account/context | Enables staff workflow development; this is not production authentication. A staff login/session system is future work. |
-| Future authentication | Werkzeug password hashing plus database-backed sessions | Planned staff login/session system with HTTP-only, SameSite cookies and Secure cookies over HTTPS. |
+| Staff identity | Shared `authenticate_user` service | Verifies the stored PBKDF2-SHA256 hash and resolves the staff role with no customer association. |
+| Sessions | Opaque HTTP-only, SameSite cookies | SQLite stores the token digest. Login rotates the presented session atomically, logout revokes it, and lookup enforces expiry. |
 | Browser tests | Playwright | Exercises the real rendered UI across Chromium, Firefox, and WebKit, including responsive viewports. |
 | Tests | pytest + Flask test client + Playwright + temporary SQLite database | Combines domain/request coverage with real browser workflow coverage. |
 | Dependency management | `pyproject.toml` with a small runtime/dev dependency set | Reproducible local setup without a larger project tool. |
@@ -44,7 +44,7 @@ Confirmed requirements are in `BUSINESS_SPEC.md`. Assumptions introduced here ar
 
 ## 4. Approved architecture
 
-The application is a modular monolith with an explicit frontend/backend boundary and vertical slices around authentication, catalogue import, catalogue search, and customer administration.
+The application is a modular monolith with an explicit frontend/backend boundary and vertical slices around authentication, catalogue import, catalogue search, and rollback.
 
 ### Frontend/backend responsibility split
 
@@ -67,7 +67,7 @@ The frontend never decides prices, discounts, stock status, permissions, snapsho
 - **Domain functions** own CSV row validation, duplicate resolution, stock status, discount selection, and cents-based pricing. They do not read HTTP state.
 - **Persistence** owns schema setup, parameterized SQL, and database transactions. It stores snapshots and sessions; it does not calculate customer prices.
 - **Templates** display only the fields allowed for the current actor. Customer templates never receive stock quantities or another customer’s level/price.
-- Tailwind and daisyUI are presentation-only; business rules remain in Flask services and domain functions.
+- The staff layout uses the available viewport width, a native file picker and responsive preview and recovery controls. Customer templates render a colored, text-labelled membership badge beside logout and label each price with the same server-resolved tier. Tailwind and daisyUI handle presentation.
 
 ### Service boundary decision
 
@@ -103,15 +103,16 @@ No route may query SQLite directly for a multi-step use case. No template may ca
 
 | Method | Route | Access | Responsibility |
 |---|---|---|---|
-| GET/POST | `/login` | Anonymous / authenticated redirect | Render login and establish a server-side session. |
-| POST | `/logout` | Authenticated | Revoke the current session and redirect to login. |
+| GET | `/` | Any | Redirect to login, staff uploads or customer catalogue according to the resolved session. |
+| GET/POST | `/login` | Any | Render Customer login; check CSRF, password and persisted CUSTOMER role before session creation. |
+| GET/POST | `/staff/login` | Any | Render Staff login; check CSRF, password and persisted STAFF role before session creation. |
+| POST | `/logout` | Authenticated | Revoke the current session and redirect to that role's login page. |
 | GET | `/catalogue` | Customer | Search the active snapshot and render the customer’s derived price and stock status. |
 | GET/POST | `/staff/uploads` | Staff | Upload a CSV, persist a preview batch, and show accepted/rejected row counts. |
 | GET | `/staff/uploads/<batch_id>` | Staff | Re-display a stored preview and its row-level warnings. |
 | POST | `/staff/uploads/<batch_id>/confirm` | Staff | Confirm exactly once and activate the new merged snapshot. |
 | POST | `/staff/uploads/<batch_id>/cancel` | Staff | Cancel a preview without changing active catalogue data. |
 | POST | `/staff/rollback` | Staff | Activate the current snapshot’s parent, if one exists. |
-| GET | `/staff/customers` | Staff | List seeded customers and their current levels. |
 
 There is no customer-supplied `customer_id` or `price_level` on `/catalogue`; the authenticated user’s customer association and current database value are authoritative. A missing or unauthorized resource is returned as a safe 404/403 according to the route policy, without leaking another customer’s data.
 
@@ -139,28 +140,45 @@ backend/
   app/
     __init__.py            # Flask app factory and configuration
     db.py                  # SQLite connection, schema/migrations, transactions
-    auth/                  # login/logout, session lookup, role guards
-    catalogue/             # search, pricing projection, snapshots/imports
-  staff/                 # upload, preview, confirm, rollback
-    domain/                # pure validation, pricing, duplicate and status functions
+    database/
+      migration_runner.py # numbered SQL application and version history
+      migrations/001_initial.sql
+    shared/domain/value_objects/
+                            # single-authority Role, PriceLevel, Money,
+                            # StockStatus, and CsvSchema
+    identity/
+      domain/entities/     # UserIdentity and Customer
+      application/         # authentication/session boundary
+      infrastructure/      # server-side SQLite session persistence
+    catalogue/
+      domain/entities/     # CataloguePart, CatalogueSnapshot, UploadBatch
+      domain/value_objects/# typed PartNumber
+      application/         # search_catalogue, import_catalogue, rollback_catalogue
+      infrastructure/      # CatalogueRepository and SQLite persistence adapter
+    customer_catalogue/
+      presentation/       # SearchResult customer read model/DTO
+      routes.py            # customer login, shared session handling and catalogue routes
+    staff_catalogue/
+      routes.py            # staff login and session-protected staff routes
+    fixtures/              # SeedAccount data and development seed operation
 frontend/
   templates/
     base.html              # shared layout/navigation
-    auth/login.html
+    auth/customer_login.html
+    auth/staff_login.html
+    auth/_login_form.html   # reusable fields; role enforced before session creation
     catalogue/search.html
     staff/upload.html
     staff/upload_preview.html
-    staff/customers.html
   static/
     css/app.css            # Tailwind output and small project overrides
     js/                     # only progressive-enhancement scripts
     icons/                 # reviewed, locally bundled icons if needed
 tests/
-  unit/                    # pricing and CSV/domain rules
+  domain/                  # pricing and CSV/domain rules
   integration/             # SQLite transaction and snapshot behavior
   web/                     # Flask route and authorization behavior
   browser/                 # Playwright login, import, search, rollback, responsive flows
-migrations/                # ordered SQL schema changes
 specs/architecture/        # additional approved ADRs, if needed
 docs/architecture/         # rendered SVG architecture diagrams
 BUSINESS_SPEC.md
@@ -168,9 +186,13 @@ ARCHITECTURE.md
 DEVELOPMENT_LOG.md         # approval and material decision history
 pyproject.toml
 package.json               # Tailwind/daisyUI build tooling, if using a local CSS build
+Dockerfile                 # multi-stage CSS/runtime/test build, ARM64 and x86-64
+compose.yaml               # loopback-only local demo with a persistent data volume
+gunicorn.conf.py           # one process, four request threads
+README.md                  # launch, accounts, upload, rollback and hosting notes
 ```
 
-Feature directories may depend on `domain` and `db` interfaces/functions, but must not import templates from another feature or bypass authorization. Tests must not depend on a developer’s local database file. No `repositories/`, `services/`, or generic `utils/` directory should be added until a concrete need appears.
+Feature directories depend on canonical shared value objects and context-owned modules. All imports and tests use the canonical paths; obsolete `app.domain.*`, `app.auth.*`, `app.catalogue.search`, and import-service compatibility shims have been removed. Customer conversion is named `to_customer_search_result` and accepts a validated `CataloguePart`. Tests use isolated SQLite databases.
 
 ## 8. Persistence strategy
 
@@ -324,12 +346,12 @@ The repository currently has no Git metadata, so this is a future convention rat
 The implementation agent should create only the minimum foundation needed for the first vertical slice:
 
 1. `pyproject.toml`, Flask/pytest dependencies, app factory, and test configuration.
-2. SQLite connection helper, initial migration, foreign-key setup, and seed command/fixture for one staff plus two or three customers and an initial catalogue snapshot.
+2. SQLite connection helper, initial migration, foreign-key setup, and seed command/fixture for one staff plus three garages and an initial catalogue snapshot.
 3. Login/logout/session middleware and role guards.
 4. Domain functions and tests for cents pricing, CSV validation, duplicate resolution, and stock status.
-5. Upload preview/confirm and snapshot persistence, then search and staff level-change routes.
+5. Upload preview/confirm and snapshot persistence, then customer search and role-specific presentation.
 
-Docker is not required by the approved scope; add a small Dockerfile only if the developer later requests containerized demonstration. No external infrastructure is required.
+The container builds CSS with Node and serves Flask on Python 3.12/Gunicorn as UID/GID 10001. Compose binds to loopback and persists SQLite and the signing secret in `/data`. The runtime disables Flask debug and uses the same session guards as local runs. Single-worker operation remains the supported configuration. Historical container architecture checks predate UC-005/006 and require a rebuilt image for current verification.
 
 ## 13. Known risks and trade-offs
 
