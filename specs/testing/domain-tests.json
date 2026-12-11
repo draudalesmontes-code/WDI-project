@@ -1,0 +1,13 @@
+{
+  "tests": [
+    {"id": "CAT-DOM-01", "file": "tests/domain/test_pricing.py", "function": "test_discount_levels_are_applied_ex_vat", "requirements": ["REQ-006"], "business_rules": ["BR-001", "BR-002", "BR-003", "BR-004"], "invariants": ["INV-003"], "acceptance_criteria": ["UC-CAT-AC-02"], "priority": "P0"},
+    {"id": "CAT-DOM-02", "file": "tests/domain/test_pricing.py", "function": "test_discount_uses_integer_cent_nearest_rounding", "requirements": ["REQ-006", "NFR-005"], "business_rules": ["BR-001", "BR-002", "BR-003"], "invariants": ["INV-003", "INV-004"], "acceptance_criteria": ["UC-CAT-AC-02"], "priority": "P0"},
+    {"id": "CAT-DOM-03", "file": "tests/domain/test_pricing.py", "function": "test_ex_vat_amounts_are_formatted_to_exactly_two_decimals", "requirements": ["REQ-005", "NFR-005"], "business_rules": ["BR-004"], "invariants": ["INV-003"], "acceptance_criteria": ["UC-CAT-AC-01"], "priority": "P0"},
+    {"id": "CAT-DOM-04", "file": "tests/domain/test_pricing.py", "function": "test_stock_status_exposes_only_zero_or_positive_label", "requirements": ["REQ-005"], "business_rules": ["BR-008"], "invariants": ["INV-004"], "acceptance_criteria": ["UC-CAT-AC-03"], "priority": "P0"},
+    {"id": "UC-CSV-D-01", "file": "tests/domain/test_csv_import.py", "function": "test_required_fields_and_numeric_values_are_validated_per_row", "requirements": ["REQ-001", "REQ-002", "REQ-003"], "business_rules": ["BR-006", "BR-007"], "invariants": ["INV-004", "INV-005"], "acceptance_criteria": ["UC-CSV-AC-02", "UC-CSV-AC-03"], "priority": "P0"},
+    {"id": "UC-CSV-D-02", "file": "tests/domain/test_csv_import.py", "function": "test_last_valid_duplicate_wins_and_each_duplicate_emits_a_warning", "requirements": ["REQ-003"], "business_rules": ["BR-007"], "invariants": ["INV-005"], "acceptance_criteria": ["UC-CSV-AC-03"], "priority": "P0"},
+    {"id": "UC-CSV-D-03", "file": "tests/domain/test_snapshots.py", "function": "test_confirm_creates_immutable_child_and_moves_active_pointer", "requirements": ["REQ-002"], "business_rules": ["BR-009", "BR-010"], "invariants": ["INV-004", "INV-005"], "acceptance_criteria": ["UC-CSV-AC-04"], "priority": "P0"},
+    {"id": "UC-CSV-D-04", "file": "tests/domain/test_snapshots.py", "function": "test_confirm_once_is_idempotently_rejected", "requirements": [], "business_rules": ["BR-010"], "invariants": ["INV-005"], "acceptance_criteria": ["UC-CSV-AC-05"], "priority": "P0"},
+    {"id": "UC-CSV-D-05", "file": "tests/domain/test_snapshots.py", "function": "test_rollback_moves_pointer_to_parent_without_deleting_snapshots", "requirements": [], "business_rules": ["BR-010"], "invariants": ["INV-005"], "acceptance_criteria": ["UC-CSV-AC-07", "UC-CSV-AC-08"], "priority": "P0"}
+  ]
+}

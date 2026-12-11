@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">CSV preview, confirmation, and rollback flow</title>
+  <desc id="desc">Staff upload a CSV, the application stages a preview, confirmation creates a new snapshot, and rollback activates the prior snapshot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#334155"/></marker>
+    <style>
+      .box { stroke:#334155; stroke-width:2; rx:14; }
+      .title { font:600 19px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#0f172a; }
+      .label { font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#334155; }
+      .small { font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:#475569; }
+      .arrow { stroke:#334155; stroke-width:2.5; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="430" fill="#f8fafc"/>
+  <text x="550" y="42" text-anchor="middle" class="title">CSV import and rollback flow</text>
+  <rect x="40" y="125" width="190" height="90" class="box" fill="#fef3c7"/>
+  <text x="135" y="162" text-anchor="middle" class="title">Staff</text>
+  <text x="135" y="188" text-anchor="middle" class="label">uploads CSV</text>
+  <rect x="300" y="105" width="220" height="130" class="box" fill="#dbeafe"/>
+  <text x="410" y="145" text-anchor="middle" class="title">Flask app</text>
+  <text x="410" y="172" text-anchor="middle" class="label">parse + validate</text>
+  <text x="410" y="198" text-anchor="middle" class="small">preview valid/rejected rows</text>
+  <rect x="590" y="105" width="220" height="130" class="box" fill="#ede9fe"/>
+  <text x="700" y="145" text-anchor="middle" class="title">SQLite</text>
+  <text x="700" y="172" text-anchor="middle" class="label">staged preview</text>
+  <text x="700" y="198" text-anchor="middle" class="small">snapshots + row outcomes</text>
+  <rect x="880" y="105" width="180" height="130" class="box" fill="#dcfce7"/>
+  <text x="970" y="145" text-anchor="middle" class="title">Active snapshot</text>
+  <text x="970" y="172" text-anchor="middle" class="label">new version</text>
+  <text x="970" y="198" text-anchor="middle" class="small">old version retained</text>
+  <path d="M230 170 L300 170" class="arrow"/>
+  <path d="M520 170 L590 170" class="arrow"/>
+  <path d="M810 170 L880 170" class="arrow"/>
+  <text x="550" y="285" text-anchor="middle" class="label">Confirm applies valid rows in one transaction</text>
+  <path d="M970 235 L970 345 L700 345 L700 235" class="arrow"/>
+  <text x="830" y="370" text-anchor="middle" class="small">Rollback activates the parent snapshot; no data is deleted</text>
+</svg>
