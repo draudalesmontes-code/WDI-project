@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Customer login · Ballykeel Motor Factors{% endblock %}
+{% block content %}
+<section class="card mx-auto mt-8 max-w-md border border-base-300 bg-base-100 shadow-sm">
+  <div class="card-body gap-5">
+    <div><h1 class="text-3xl font-bold">Customer login</h1><p class="mt-2 text-base-content/70">Sign in to your garage account to find parts and view your trade prices.</p></div>
+    {% include 'auth/_login_form.html' %}
+    <a class="link link-primary" href="{{ url_for('routes.staff_login') }}">Staff login</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+/* Catalogue presentation only; prices, status, and authorization remain server-derived. */
+:root {
+  color-scheme: light;
+}
+
+.catalogue-shell {
+  min-height: 100vh;
+}
+
+.catalogue-result {
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.catalogue-result:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-result {
+    transition: none;
+  }
+
+  .catalogue-result:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,15 @@
+<article class="card catalogue-result border border-base-300 bg-base-100 shadow-sm">
+  <div class="card-body gap-4">
+    <div>
+      <p class="font-mono text-sm font-semibold text-primary">{{ result.part_number }}</p>
+      <h3 class="mt-1 text-lg font-bold">{{ result.description }}</h3>
+    </div>
+    <div class="flex flex-wrap items-end justify-between gap-4 border-t border-base-200 pt-4">
+      <div>
+        <p class="price-tier-label tier-{{ membership_level|lower }}">Your {{ membership_level }} price</p>
+        <p class="customer-price tier-{{ membership_level|lower }}">{{ result.price }}</p>
+      </div>
+      <span class="badge {% if result.stock_status == 'In stock' %}badge-success{% else %}badge-warning{% endif %} badge-lg">{{ result.stock_status }}</span>
+    </div>
+  </div>
+</article>

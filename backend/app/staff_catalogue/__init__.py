@@ -1,0 +1,1 @@
+"""Staff catalogue route package."""

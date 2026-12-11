@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="corporate">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalogue search · Ballykeel Motor Factors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/catalogue.css') }}">
+  </head>
+  <body class="min-h-screen bg-base-200 text-base-content">
+    <main class="catalogue-shell mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <header class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ballykeel Motor Factors</p>
+          <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Find a part</h1>
+          <p class="mt-2 max-w-2xl text-base-content/70">Enter the start of a part number or description to find your trade price.</p>
+        </div>
+        {% if current_user_name %}<div class="flex flex-wrap items-center gap-3"><p class="text-sm text-base-content/60">Signed in as {{ current_user_name }}</p>
+          <span class="membership-badge tier-{{ membership_level|lower }}" aria-label="Membership">{{ membership_level }} membership</span>
+          <form method="post" action="{{ url_for('routes.logout') }}"><input type="hidden" name="csrf" value="{{ session.get('csrf', '') }}"><button class="btn btn-outline btn-sm" type="submit">Log out</button></form></div>{% endif %}
+      </header>
+
+      <section aria-labelledby="search-heading" class="card border border-base-300 bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 id="search-heading" class="sr-only">Catalogue search</h2>
+          <form method="get" action="{{ url_for('routes.catalogue') }}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="form-control w-full">
+              <label for="catalogue-query" class="label"><span class="label-text font-semibold">Part number or description</span></label>
+              <input id="catalogue-query" name="q" type="search" value="{{ query|default('', true)|e }}" maxlength="100" autocomplete="off" placeholder="e.g. BRK-1042 or brake pad" class="input input-bordered input-primary w-full focus:outline-2 focus:outline-offset-2" autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary min-h-12 sm:min-w-28">Search</button>
+          </form>
+          {% if error %}<p role="alert" class="alert alert-error mt-3">{{ error }}</p>{% endif %}
+        </div>
+      </section>
+
+      {% if results %}
+        <section aria-labelledby="results-heading" class="mt-8">
+          <div class="mb-4 flex items-baseline justify-between gap-4"><h2 id="results-heading" class="text-xl font-bold">Search results</h2><p class="text-sm text-base-content/60">{{ results|length }} found</p></div>
+          <div class="grid gap-4 md:grid-cols-2">
+            {% for result in results %}{% include 'catalogue/_result_card.html' %}{% endfor %}
+          </div>
+        </section>
+      {% elif query %}
+        <section role="status" aria-live="polite" class="empty-state mt-8 rounded-box border border-dashed border-base-300 bg-base-100 p-8 text-center">
+          <h2 class="text-xl font-bold">No parts found</h2>
+          <p class="mt-2 text-base-content/70">No catalogue parts matched “{{ query|e }}”. Try a part number or a shorter description.</p>
+        </section>
+      {% else %}
+        <section class="empty-state mt-8 rounded-box border border-dashed border-base-300 bg-base-100 p-8 text-center">
+          <h2 class="text-xl font-bold">Start your search</h2>
+          <p class="mt-2 text-base-content/70">Enter a part number or description to see your price and stock status.</p>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

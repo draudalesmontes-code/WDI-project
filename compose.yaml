@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:${BALLYKEEL_PORT:-8000}:8000"
+    environment:
+      BALLYKEEL_DATA_DIR: /data
+    volumes:
+      - catalogue-data:/data
+    init: true
+    restart: unless-stopped
+volumes:
+  catalogue-data:

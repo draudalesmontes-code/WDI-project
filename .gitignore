@@ -1,0 +1,17 @@
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+instance/
+.session-secret
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

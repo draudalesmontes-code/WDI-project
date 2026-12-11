@@ -1,0 +1,42 @@
+{% extends 'staff/layout.html' %}
+{% block title %}Upload preview · Ballykeel{% endblock %}
+{% block content %}
+      <header class="workspace-heading"><div><p class="workspace-eyebrow">Catalogue management</p><h1>Upload preview</h1><p>Check the row outcomes before applying changes to your catalogue.</p></div><p role="status" class="workspace-label">Status: {{ batch.status }}</p></header>
+      {% if batch.status == 'CONFIRMED' %}<p role="status" class="workspace-alert workspace-alert-success">Import confirmed. Active snapshot: {{ batch.confirmed_snapshot_id }}.</p>{% endif %}
+      {% if request.args.get('cancelled') %}<p role="status" class="workspace-alert">Preview cancelled. The active catalogue was not changed.</p>{% endif %}
+      <dl class="preview-metrics">
+        <div class="preview-metric"><dt>Accepted rows</dt><dd>{{ accepted_count }}</dd><span>Passed validation</span></div>
+        <div class="preview-metric metric-success"><dt>Effective valid rows</dt><dd>{{ effective_count }}</dd><span>Unique parts to apply</span></div>
+        <div class="preview-metric metric-error"><dt>Rejected rows</dt><dd>{{ rejected_count }}</dd><span>Excluded from this import</span></div>
+        <div class="preview-metric metric-warning"><dt>Duplicate warnings</dt><dd>{{ warning_count }}</dd><span>Review the winning rows</span></div>
+      </dl>
+      <section class="workspace-panel outcomes-panel"><div class="outcomes-heading"><div><h2>Row-by-row review</h2><p>Valid rows merge into a new snapshot. Parts absent from the file stay as they are.</p></div><span class="workspace-label">CSV validation</span></div>
+      <div class="outcomes-scroll"><table class="table outcomes-table">
+        <caption>Server-validated row outcomes</caption>
+        <thead><tr><th scope="col">Row</th><th scope="col">Part</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.row_number }}</td>
+            <td><strong>{{ row.part_number or '—' }}</strong>{% if row.description %}<span class="part-description">{{ row.description }}</span>{% endif %}</td>
+            <td><span class="row-outcome {{ 'row-accepted' if row.accepted else 'row-rejected' }}">{{ 'Accepted' if row.accepted else 'Rejected' }}</span></td>
+            <td>{% if row.error_reason %}<p class="row-error-detail">{{ row.error_reason }}</p>{% endif %}{% if row.duplicate_warning %}<p class="row-warning-detail">{{ row.duplicate_warning }}</p>{% elif not row.error_reason %}<span class="row-ready-detail">Ready to apply</span>{% endif %}</td>
+          </tr>
+          {% else %}<tr><td colspan="4">No data rows were supplied.</td></tr>{% endfor %}
+        </tbody>
+      </table></div></section>
+      {% if batch.status == 'PREVIEWED' and effective_count == 0 %}<p role="alert" class="workspace-alert workspace-alert-error">There are no valid parts to apply. Correct the file and upload it again.</p>{% endif %}
+      <footer class="preview-actions">
+      <div><strong>You're in control of what goes live.</strong><p>Confirm to publish valid changes, or cancel to keep the catalogue as it is.</p></div>
+      <div class="preview-action-buttons">
+      {% if batch.status == 'PREVIEWED' %}
+      <form method="post" action="{{ url_for('routes.confirm_upload', batch_id=batch.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-primary" type="submit" {% if effective_count == 0 %}disabled{% endif %}>Confirm import</button>
+      </form>
+      <form method="post" action="{{ url_for('routes.cancel_upload', batch_id=batch.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-outline" type="submit">Cancel preview</button>
+      </form>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ url_for('routes.uploads') }}">Upload another CSV</a>
+      </div></footer>
+{% endblock %}

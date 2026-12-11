@@ -1,0 +1,6 @@
+{
+  "name": "ballykeel-ui",
+  "private": true,
+  "scripts": {"build:css": "tailwindcss -i frontend/styles/app.css -o frontend/static/css/app.css --minify"},
+  "devDependencies": {"@tailwindcss/cli": "^4.1.0", "tailwindcss": "^4.1.0", "daisyui": "^5.0.0"}
+}
